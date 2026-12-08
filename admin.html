@@ -14,7 +14,7 @@ body{margin:0;background:#f4f7f6;font:15px Tahoma;color:#234}header,.box{backgro
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script>
 const firebaseConfig = {
-  apiKey: "AIzaSyCWS_kHLtOYCFacPN8joDp1nOVdIj82LDA",
+  apiKey: "AIzaSyCWSk_HLtOYCFacPN8joDp1nOVdIj82LDA",
   authDomain: "abu-sultan-app--buy-a.firebaseapp.com",
   databaseURL: "https://abu-sultan-app--buy-a-default-rtdb.firebaseio.com",
   projectId: "abu-sultan-app--buy-a",
@@ -35,7 +35,7 @@ async function enter(){
  if(!password){$('err').textContent='أدخل كلمة المرور';return}
  try{
    const credential=await managerAuth.signInWithEmailAndPassword(MANAGER_EMAIL,password);
-   if(credential.user.uid!=='PvHRBjC2ibRd3tmkMjQs5LsLuvs2'){
+   if(credential.user.uid!=='oAZVjNrB04WU3FcoxofOk68myD03'){
      await managerAuth.signOut();
      $('err').textContent='هذا الحساب ليس حساب المدير المصرح به';
      return;

@@ -3,17 +3,17 @@
     ".read": false,
     ".write": false,
     "store": {
-      "products": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
-      "categories": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
-      "banks": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
-      "delivery": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
-      "ads": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
-      "messages": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
-      "currency": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
-      "users": { ".read": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'", ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
+      "products": { ".read": true, ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'" },
+      "categories": { ".read": true, ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'" },
+      "banks": { ".read": true, ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'" },
+      "delivery": { ".read": true, ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'" },
+      "ads": { ".read": true, ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'" },
+      "messages": { ".read": true, ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'" },
+      "currency": { ".read": true, ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'" },
+      "users": { ".read": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'", ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'" },
       "sales": {
-        ".read": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'",
-        ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'",
+        ".read": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'",
+        ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'",
         "$orderId": { ".write": "!data.exists()", ".validate": "newData.hasChildren(['date','items','totalSAR','totalYER'])" }
       }
     }

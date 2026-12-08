@@ -3,7 +3,7 @@
    Admin writes are performed from admin.html after Firebase Auth verifies the manager UID. */
 (function(){
   const CONFIG = {
-    apiKey: "AIzaSyCWS_kHLtOYCFacPN8joDp1nOVdIj82LDA",
+    apiKey: "AIzaSyCWSk_HLtOYCFacPN8joDp1nOVdIj82LDA",
     authDomain: "abu-sultan-app--buy-a.firebaseapp.com",
     databaseURL: "https://abu-sultan-app--buy-a-default-rtdb.firebaseio.com",
     projectId: "abu-sultan-app--buy-a",
