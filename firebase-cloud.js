@@ -29,7 +29,7 @@
         if (cached) { try { raw = JSON.parse(cached); } catch (_) { raw = cached; } }
       } catch (_) {}
     }
-    let digits = String(raw || '').replace(/\\D/g, '');
+    let digits = String(raw || '').replace(/\D/g, '');
     if (digits.startsWith('00967')) digits = digits.slice(2);
     if (digits.startsWith('0')) digits = digits.slice(1);
     if (digits.startsWith('7') && digits.length === 9) digits = '967' + digits;

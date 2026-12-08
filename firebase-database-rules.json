@@ -33,7 +33,11 @@
       },
       "users": {
         ".read": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'",
-        ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'"
+        ".write": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'",
+        "$uid": {
+          ".read": "auth != null && (auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03' || auth.uid == $uid)",
+          ".write": "auth != null && (auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03' || auth.uid == $uid)"
+        }
       },
       "sales": {
         ".read": "auth != null && auth.uid == 'oAZVjNrB04WU3FcoxofOk68myD03'",

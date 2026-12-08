@@ -54,9 +54,9 @@ main{max-width:620px;margin:20px auto;padding:0 14px 34px}
     <label class="field">رقم الجوال اليمني
       <div class="phone-row" dir="ltr" style="display:flex;gap:8px;align-items:center;margin-top:7px">
         <span style="background:#edf4f2;border:1px solid #dce5e2;border-radius:12px;padding:13px 14px;font-weight:bold;color:#07566a;white-space:nowrap">+967</span>
-        <input id="sj" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="7XXXXXXXX" required style="flex:1;min-width:0;margin:0">
+        <input id="sj" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="أدخل 9 أرقام" required style="flex:1;min-width:0;margin:0">
       </div>
-      <small style="display:block;color:#748386;font-weight:normal;margin-top:6px">أدخل رقمك اليمني المكوّن من 9 أرقام ويبدأ بالرقم 7. سيُضاف مفتاح اليمن +967 تلقائياً.</small>
+      <small style="display:block;color:#748386;font-weight:normal;margin-top:6px">أدخل رقمك المحلي المكوّن من 9 أرقام، وسيُضاف مفتاح اليمن +967 تلقائياً.</small>
     </label>
     <button class="send" type="button" onclick="sendSell()">إرسال طلب البيع عبر واتساب</button>
     <p class="note">يمكنك إرسال صور وفيديو الأغنام مباشرة في محادثة واتساب بعد فتحها.</p>
@@ -71,14 +71,14 @@ async function sendSell(){
   const price=document.getElementById('sp').value.trim();
   const details=document.getElementById('sd').value.trim();
   const name=document.getElementById('sn').value.trim();
-  let phoneDigits=document.getElementById('sj').value.replace(/\\D/g,'');
+  let phoneDigits=document.getElementById('sj').value.replace(/\D/g,'');
   if(phoneDigits.startsWith('00967'))phoneDigits=phoneDigits.slice(5);
   else if(phoneDigits.startsWith('967'))phoneDigits=phoneDigits.slice(3);
   if(phoneDigits.startsWith('0'))phoneDigits=phoneDigits.slice(1);
   const phone='+967'+phoneDigits;
   if(!item){sellToast('يرجى اختيار صنف الأغنام');document.getElementById('si').focus();return}
   if(!name){sellToast('يرجى كتابة اسم البائع');document.getElementById('sn').focus();return}
-  if(!/^7[0-9]{8}$/.test(phoneDigits)){sellToast('أدخل رقم جوال يمني صحيحاً من 9 أرقام يبدأ بـ 7');document.getElementById('sj').focus();return}
+  if(!/^[0-9]{9}$/.test(phoneDigits)){sellToast('أدخل رقم جوال مكوّناً من 9 أرقام بعد مفتاح اليمن');document.getElementById('sj').focus();return}
   const message=`🌿 *طلب بيع أغنام – تطبيق أبو سلطان* 🌿
 ━━━━━━━━━━━━━━━━
 🐑 *الصنف:* ${item}
