@@ -64,24 +64,7 @@ function categories(){return R(K.c,['الكل','ماعز','ضأن','كباش','�
 function refreshCats(){$('cat').innerHTML=categories().filter(x=>x!=='الكل').map(x=>`<option>${x}</option>`).join('');$('catlist').innerHTML=categories().filter(x=>x!=='الكل').map(x=>`<div class="item">${x}<button class="danger" onclick="delcat('${x}')">حذف</button></div>`).join('')}
 function addcat(){let x=$('newcat').value.trim();if(!x)return;W(K.c,[...categories(),x]);$('newcat').value='';refreshCats()}
 function delcat(x){W(K.c,categories().filter(y=>y!==x));refreshCats()}
-async function data(file){
- if(!file)return '';
- const resourceType=file.type.startsWith('video/')?'video':'image';
- const endpoint='https://api.cloudinary.com/v1_1/r5tqzieb/'+resourceType+'/upload';
- const body=new FormData();
- body.append('file',file);
- body.append('upload_preset','abu_sultan_upload');
- const response=await fetch(endpoint,{method:'POST',body});
- let result={};
- try{result=await response.json()}catch(e){}
- if(!response.ok||!result.secure_url) {{
-   const message=result.error?.message||'تعذر رفع الملف إلى Cloudinary';
-   alert('فشل رفع الملف: '+message+'\\nتحقق من إعداد Upload Preset وأنه Unsigned.');
-   throw new Error(message);
- }}
- return result.secure_url;
-}
-async function save(){let a=R(K.p,[]),id=$('pid').value||String(Date.now()),old=a.find(x=>x.id===id);if(!$('name').value||!$('price').value)return alert('أدخل الاسم والسعر');img=await data($('img').files[0])||img||old?.img||'';vid=await data($('vid').files[0])||vid||old?.video||'';let p={id,name:$('name').value,cat:$('cat').value,price:+$('price').value,oldPrice:+$('oldPrice').value||0,currency:$('productCurrency').value,desc:$('desc').value,status:$('status').value,img,video:vid};W(K.p,old?a.map(x=>x.id===id?p:x):[p,...a]);['pid','name','price','oldPrice','desc','img','vid'].forEach(x=>$(x).value='');$('productCurrency').value=$('currency').value;img='';vid='';draw()}
+async function data(file){if(!file)return '';throw new Error('رفع الصور والفيديو سيتم ربطه بـ Cloudinary في المرحلة التالية. احفظ المنتج بدون ملف حالياً.')} async function save(){let a=R(K.p,[]),id=$('pid').value||String(Date.now()),old=a.find(x=>x.id===id);if(!$('name').value||!$('price').value)return alert('أدخل الاسم والسعر');img=await data($('img').files[0])||img||old?.img||'';vid=await data($('vid').files[0])||vid||old?.video||'';let p={id,name:$('name').value,cat:$('cat').value,price:+$('price').value,oldPrice:+$('oldPrice').value||0,currency:$('productCurrency').value,desc:$('desc').value,status:$('status').value,img,video:vid};W(K.p,old?a.map(x=>x.id===id?p:x):[p,...a]);['pid','name','price','oldPrice','desc','img','vid'].forEach(x=>$(x).value='');$('productCurrency').value=$('currency').value;img='';vid='';draw()}
 function edit(id){let p=R(K.p,[]).find(x=>x.id===id);$('pid').value=p.id;$('name').value=p.name;$('cat').value=p.cat;$('price').value=p.price;$('oldPrice').value=p.oldPrice||'';$('productCurrency').value=p.currency||R('as_currency_v1','SAR');$('desc').value=p.desc;$('status').value=p.status;img=p.img;vid=p.video}
 function del(id){if(confirm('حذف المنتج؟')){W(K.p,R(K.p,[]).filter(x=>x.id!==id));draw()}}
 function broadcast(){let a=R(K.msg,[]);a.push({title:$('mt').value,body:$('mb').value,to:'all',date:new Date().toISOString(),read:false});W(K.msg,a);$('mt').value='';$('mb').value='';draw();alert('تم حفظ الرسالة')}

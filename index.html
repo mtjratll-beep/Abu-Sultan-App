@@ -239,6 +239,7 @@
 <section class="section"><div class="head"><h2>الأصناف المتوفرة</h2><span id="count" class="muted"></span></div><div class="chips" id="cats"></div><div class="grid" id="products"></div></section></main>
 <footer class="site-footer"><div class="rights">جميع الحقوق محفوظة — تطبيق أبو سلطان لبيع وشراء اللحوم والأغنام</div><a href="https://wa.me/966553804010" target="_blank" rel="noopener">برمجة أبو سيف 0553804010</a></footer><nav class="nav"><button onclick="home()">⌂<small>الرئيسية</small></button><button onclick="favorites()">♡<small>مفضلات</small></button><button class="cart-nav" onclick="location.href='cart.html'" aria-label="السلة"><span class="cart-icon">🛒</span><small>السلة</small><b id="cc" class="cart-count"></b></button><button onclick="sell()"><span class="nav-icon money-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V7.5Z"/><path d="M3.5 8H18a2 2 0 0 1 2 2v2h-4a2.5 2.5 0 0 0 0 5h4"/><circle cx="16" cy="14.5" r=".8" fill="currentColor" stroke="none"/></svg></span><small>بيع الأغنام</small></button><button onclick="account()">♙<small>حسابي</small></button></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)close()"><div class="sheet"><button class="close" onclick="home()" aria-label="العودة إلى الصفحة الرئيسية">×</button><div id="body"></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script><script src="firebase-cloud.js"></script>
 <script>
 const K={p:'as_products_v2',c:'as_categories_v2',u:'as_users_v2',me:'as_user_v2',cart:'as_cart_v2',fav:'as_fav_v2',msg:'as_messages_v2',bank:'as_banks_v2',sales:'as_sales_v2',ads:'as_ads_v1',delivery:'as_delivery_v1'};
 const R=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},W=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
@@ -297,6 +298,18 @@ setTimeout(()=>{const splash=$('splash');if(splash){splash.style.opacity='0';spl
  window.addEventListener('pageshow',syncCartBadge);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCartBadge();});
  syncCartBadge();setInterval(syncCartBadge,700);
+})();
+</script>
+<script>
+(async function(){
+ const map={as_products_v2:'products',as_categories_v2:'categories',as_banks_v2:'banks',as_delivery_v1:'delivery',as_ads_v1:'ads',as_messages_v2:'messages',as_currency_v1:'currency'};
+ try{
+  const pairs=await Promise.all(Object.entries(map).map(async ([key,path])=>[key,(await abuSultanDb.ref('store/'+path).once('value')).val()]));
+  let changed=false;
+  for(const [key,value] of pairs){if(value!==null&&value!==undefined){const next=JSON.stringify(value);if(localStorage.getItem(key)!==next){localStorage.setItem(key,next);changed=true;}}}
+  if(changed&&!sessionStorage.getItem('abuCloudRefresh')){sessionStorage.setItem('abuCloudRefresh','1');location.reload();return;}
+  sessionStorage.removeItem('abuCloudRefresh');
+ }catch(e){console.warn('Firebase cloud read unavailable; continuing with saved device cache.',e);}
 })();
 </script>
 </body></html>

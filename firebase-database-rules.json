@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "store": {
+      "products": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
+      "categories": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
+      "banks": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
+      "delivery": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
+      "ads": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
+      "messages": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
+      "currency": { ".read": true, ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
+      "users": { ".read": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'", ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'" },
+      "sales": {
+        ".read": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'",
+        ".write": "auth != null && auth.uid == 'PvHRBjC2ibRd3tmkMjQs5LsLuvs2'",
+        "$orderId": { ".write": "!data.exists()", ".validate": "newData.hasChildren(['date','items','totalSAR','totalYER'])" }
+      }
+    }
+  }
+}
