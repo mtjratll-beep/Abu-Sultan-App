@@ -1,4 +1,4 @@
-const CACHE='abu-sultan-shell-v1';
+const CACHE='abu-sultan-shell-v2';
 const CORE=['./','./index.html','./manifest.json','./logo-mark.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
