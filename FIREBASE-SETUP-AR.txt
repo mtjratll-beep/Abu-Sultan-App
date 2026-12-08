@@ -2,7 +2,7 @@
 
 1) تم تضمين إعدادات Firebase التي أرسلها صاحب المتجر.
 2) صفحة المدير تعرض حقل كلمة المرور فقط؛ البريد محفوظ داخل الكود: a777052026@gmail.com.
-3) دخول المدير يتحقق من UID: oAZVjNrB04WU3FcoxofOk68myD03.
+3) دخول المدير يتحقق من UID: PvHRBjC2ibRd3tmkMjQs5LsLuvs2.
 4) في Firebase Console > Realtime Database > Rules، استبدل القواعد الحالية بمحتوى الملف firebase-database-rules.json ثم اضغط Publish.
 5) في Firebase Console > Authentication > Sign-in method، فعّل Email/Password، وتأكد أن حساب المدير موجود وله UID المذكور.
 6) صفحات المتجر تقرأ المنتجات والأقسام والبنوك وإعدادات التوصيل والإعلانات والرسائل والعملة من Firebase. لوحة المدير تحفظ تغييراتها إلى Firebase بعد تسجيل الدخول.
