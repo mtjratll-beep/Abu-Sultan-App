@@ -1,8 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة مدير أبو سلطان</title><style>
 body{margin:0;background:#f4f7f6;font:15px Tahoma;color:#234}header,.box{background:white;padding:17px;border:1px solid #e1e9e6;border-radius:13px;margin:13px}header{border-radius:0;display:flex;justify-content:space-between}main{max-width:1050px;margin:20px auto}.hidden{display:none!important}h2{color:#07566a}label{display:grid;gap:6px;margin:12px 0;font-weight:bold}input,select,textarea{padding:11px;border:1px solid #dce5e2;border-radius:8px;width:100%;box-sizing:border-box}textarea{min-height:75px}button{padding:11px 15px;border:0;border-radius:9px;background:#07566a;color:white;font-weight:bold;margin:3px;cursor:pointer}.light{background:#eaf1ef;color:#07566a}.danger{background:#f8e8e6;color:#a33}.gold{background:#d5ad49;color:#233}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{border:1px solid #e1e9e6;border-radius:10px;padding:10px;margin:8px 0;display:flex;gap:8px;align-items:center}.item img{width:60px;height:55px;object-fit:cover}.item div{flex:1}.muted{font-size:12px;color:#789}@media(max-width:650px){.cols{grid-template-columns:1fr}}
 </style><body><header><b style="color:#07566a;font-size:21px">لوحة مدير أبو سلطان</b><a href="index.html">العودة للمتجر</a></header><main>
-<section id="login" class="box" style="max-width:400px;margin:60px auto"><h2>دخول المدير</h2><label>اسم المستخدم<input id="user" value="admin"></label><label>كلمة المرور<input id="pass" type="password"></label><button onclick="enter()">دخول</button><p id="err"></p></section>
-<section id="dash" class="hidden"><h2>إدارة التطبيق</h2><div><button onclick="tab('products')">المنتجات والأقسام</button><button onclick="tab('messages')">الرسائل</button><button onclick="tab('banks')">الحسابات والبنوك</button><button onclick="tab('members')">المستخدمون</button><button onclick="tab('delivery')">التوصيل</button><button onclick="tab('ads')">الإعلانات</button><button class="light" onclick="location.reload()">خروج</button></div>
+<section id="login" class="box" style="max-width:400px;margin:60px auto"><h2>دخول المدير</h2><label>كلمة المرور<input id="pass" type="password"></label><button onclick="enter()">دخول</button><p id="err"></p></section>
+<section id="dash" class="hidden"><h2>إدارة التطبيق</h2><div><button onclick="tab('products')">المنتجات والأقسام</button><button onclick="tab('messages')">الرسائل</button><button onclick="tab('banks')">الحسابات والبنوك</button><button onclick="tab('members')">المستخدمون</button><button onclick="tab('delivery')">التوصيل</button><button onclick="tab('ads')">الإعلانات</button><button class="light" onclick="managerAuth.signOut().finally(()=>location.reload())">خروج</button></div>
 <div class="box"><h2>إعدادات العملة</h2><label>عملة عرض الأسعار في المتجر<select id="currency" onchange="saveCurrency()"><option value="SAR">ريال سعودي (ر.س)</option><option value="YER">ريال يمني (ر.ي)</option></select></label><p class="muted">يتم حفظ اختيار العملة على هذا الجهاز ويظهر في أسعار المتجر.</p></div>
 <div id="products" class="cols"><div class="box"><h2>إضافة أو تعديل منتج</h2><input id="pid" type="hidden"><label>اسم المنتج<input id="name"></label><label>القسم<select id="cat"></select></label><label>السعر قبل الخصم<input id="oldPrice" type="number" min="0" placeholder="اختياري"></label><label>السعر بعد الخصم<input id="price" type="number" min="0"></label><label>عملة هذا المنتج<select id="productCurrency"><option value="SAR">ريال سعودي (ر.س)</option><option value="YER">ريال يمني (ر.ي)</option></select></label><label>المواصفات<textarea id="desc"></textarea></label><label>الحالة<select id="status"><option>حي</option><option>مذبوح</option></select></label><label>صورة الواجهة<input id="img" type="file" accept="image/*"></label><label>فيديو المنتج<input id="vid" type="file" accept="video/*"></label><button onclick="save()">حفظ المنتج</button><hr><h2>إضافة قسم</h2><input id="newcat" placeholder="اسم القسم"><button onclick="addcat()">إضافة</button><div id="catlist"></div></div><div class="box"><h2>المنتجات</h2><div id="plist"></div></div></div>
 <div id="messages" class="box hidden"><h2>رسالة عامة لجميع المستخدمين</h2><label>العنوان<input id="mt"></label><label>نص الرسالة<textarea id="mb"></textarea></label><button onclick="broadcast()">إرسال الرسالة</button><p class="muted">تظهر الرسالة في جرس التنبيهات على نفس المتصفح والجهاز.</p><div id="mlist"></div></div>
@@ -10,9 +10,51 @@ body{margin:0;background:#f4f7f6;font:15px Tahoma;color:#234}header,.box{backgro
 <div id="members" class="box hidden"><h2>المستخدمون المسجلون على هذا الجهاز</h2><div id="ulist"></div><h2>طلبات الشراء</h2><div id="slist"></div></div>
 <div id="delivery" class="box hidden"><h2>إعدادات التوصيل</h2><label>رسوم التوصيل<select id="deliveryMode"><option value="free">مجاني</option><option value="paid">بمبلغ مالي</option></select></label><label>قيمة التوصيل<input id="deliveryFee" type="number" min="0" value="0"></label><button onclick="saveDelivery()">حفظ إعدادات التوصيل</button><p class="muted">سيظهر للعميل خيار الاستلام من الموقع أو التوصيل إلى موقعه، وتُضاف الرسوم إلى الإجمالي عند اختيار التوصيل فقط.</p></div>
 <div id="ads" class="box hidden"><h2>إضافة إعلان متحرك أسفل البحث</h2><label>عنوان الإعلان<input id="adTitle" placeholder="مثال: عروض اليوم"></label><label>نص الإعلان<input id="adText" placeholder="اكتب تفاصيل الإعلان"></label><label>صورة الإعلان (اختياري)<input id="adImage" type="file" accept="image/*"></label><div class="cols"><label>العرض بالبكسل<input id="adWidth" type="number" min="180" max="700" value="280"></label><label>الارتفاع بالبكسل<input id="adHeight" type="number" min="50" max="180" value="64"></label></div><button onclick="saveAd()">إضافة الإعلان</button><div id="adList"></div></div>
-</section></main><script>
+</section></main><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCWS_kHLtOYCFacPN8joDp1nOVdIj82LDA",
+  authDomain: "abu-sultan-app--buy-a.firebaseapp.com",
+  databaseURL: "https://abu-sultan-app--buy-a-default-rtdb.firebaseio.com",
+  projectId: "abu-sultan-app--buy-a",
+  storageBucket: "abu-sultan-app--buy-a.firebasestorage.app",
+  messagingSenderId: "344748192870",
+  appId: "1:344748192870:web:24f5aed2b53a654c40a9a7",
+  measurementId: "G-9NTB4V7QXG"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const managerAuth = firebase.auth();
+const MANAGER_EMAIL = "a777052026@gmail.com";
+</script>
+<script>
 const K={p:'as_products_v2',c:'as_categories_v2',u:'as_users_v2',msg:'as_messages_v2',bank:'as_banks_v2',sales:'as_sales_v2',ads:'as_ads_v1',delivery:'as_delivery_v1'};const R=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},W=(k,v)=>localStorage.setItem(k,JSON.stringify(v)), $=x=>document.getElementById(x);let img='',vid='';
-function enter(){if($('user').value==='admin'&&$('pass').value==='AbuSultan2026'){$('login').classList.add('hidden');$('dash').classList.remove('hidden');$('currency').value=R('as_currency_v1','SAR');draw()}else $('err').textContent='بيانات الدخول غير صحيحة'}
+async function enter(){
+ const password=$('pass').value;
+ $('err').textContent='';
+ if(!password){$('err').textContent='أدخل كلمة المرور';return}
+ try{
+   const credential=await managerAuth.signInWithEmailAndPassword(MANAGER_EMAIL,password);
+   if(credential.user.uid!=='PvHRBjC2ibRd3tmkMjQs5LsLuvs2'){
+     await managerAuth.signOut();
+     $('err').textContent='هذا الحساب ليس حساب المدير المصرح به';
+     return;
+   }
+   $('login').classList.add('hidden');
+   $('dash').classList.remove('hidden');
+   $('currency').value=R('as_currency_v1','SAR');
+   draw();
+ }catch(error){
+   const messages={
+    'auth/invalid-credential':'كلمة المرور غير صحيحة أو الحساب غير موجود',
+    'auth/user-not-found':'حساب المدير غير موجود في Firebase Authentication',
+    'auth/wrong-password':'كلمة المرور غير صحيحة',
+    'auth/too-many-requests':'محاولات كثيرة. حاول لاحقاً',
+    'auth/network-request-failed':'تعذر الاتصال. تحقق من الإنترنت'
+   };
+   $('err').textContent=messages[error.code]||('تعذر تسجيل الدخول: '+error.message);
+ }
+}
 function saveCurrency(){W('as_currency_v1',$('currency').value);alert('تم حفظ العملة')}
 function tab(id){['products','messages','banks','members','delivery','ads'].forEach(x=>$(x).classList.toggle('hidden',x!==id));draw()}
 function saveDelivery(){let mode=$('deliveryMode').value,fee=Math.max(0,Number($('deliveryFee').value||0));W(K.delivery,{mode,fee});alert('تم حفظ إعدادات التوصيل')}
