@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07566a">
+<link rel="manifest" href="manifest.json">
+<title>بيع الأغنام | تطبيق أبو سلطان</title>
+<style>
+:root{--t:#07566a;--g:#d5ad49;--line:#e2e9e6}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f9f8;color:#193a40;font:16px Tahoma,Arial,sans-serif}
+button,input,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:20px;color:var(--t);margin:0}
+.home-btn{background:var(--t);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:bold;cursor:pointer}
+main{max-width:620px;margin:20px auto;padding:0 14px 34px}
+.intro{background:var(--t);color:#fff;border-radius:20px;padding:22px 18px;margin-bottom:18px;text-align:center}
+.intro h2{margin:0 0 8px;font-size:24px}
+.intro p{margin:0;line-height:1.7;color:#e8f2f2}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 3px 14px rgba(0,0,0,.04)}
+.field{display:block;margin:0 0 15px;font-weight:bold;color:#23464c}
+.field input,.field textarea{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dce5e2;border-radius:12px;background:#fbfdfc;color:#193a40;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--t);box-shadow:0 0 0 3px rgba(7,86,106,.1)}
+.field textarea{min-height:105px;resize:vertical}
+.send{width:100%;border:0;border-radius:13px;background:#16834c;color:#fff;padding:15px;font-size:17px;font-weight:bold;cursor:pointer}
+.note{text-align:center;color:#748386;font-size:13px;line-height:1.7;margin:13px 0 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>🐑 طلب بيع الأغنام</h1>
+  <button class="home-btn" type="button" onclick="goHome()">⌂ العودة إلى الصفحة الرئيسية</button>
+</header>
+<main>
+  <section class="intro">
+    <h2>اعرض أغنامك للبيع</h2>
+    <p>أدخل معلومات الأغنام وسنجهز لك رسالة مرتبة لإرسالها عبر واتساب.</p>
+  </section>
+  <section class="form-card">
+    <label class="field">ما هو الصنف؟
+      <input id="si" type="text" placeholder="مثال: كبش، نعجة، ماعز" required>
+    </label>
+    <label class="field">السعر المطلوب
+      <input id="sp" type="number" min="0" inputmode="decimal" placeholder="أدخل السعر">
+    </label>
+    <label class="field">التفاصيل والمواصفات
+      <textarea id="sd" placeholder="العمر، الوزن، الموقع، وأي تفاصيل إضافية"></textarea>
+    </label>
+    <label class="field">اسم البائع
+      <input id="sn" type="text" autocomplete="name" placeholder="اكتب اسمك" required>
+    </label>
+    <label class="field">رقم الجوال
+      <input id="sj" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required>
+    </label>
+    <button class="send" type="button" onclick="sendSell()">إرسال طلب البيع عبر واتساب</button>
+    <p class="note">يمكنك إرسال صور وفيديو الأغنام مباشرة في محادثة واتساب بعد فتحها.</p>
+  </section>
+</main>
+<script>
+function goHome(){location.href='index.html'}
+function sendSell(){
+  const item=document.getElementById('si').value.trim();
+  const price=document.getElementById('sp').value.trim();
+  const details=document.getElementById('sd').value.trim();
+  const name=document.getElementById('sn').value.trim();
+  const phone=document.getElementById('sj').value.trim();
+  if(!item||!name||!phone){alert('يرجى إدخال الصنف واسم البائع ورقم الجوال');return}
+  const message=`🌿 *طلب بيع أغنام – تطبيق أبو سلطان* 🌿
+━━━━━━━━━━━━━━━━
+🐑 *الصنف:* ${item}
+💰 *السعر المطلوب:* ${price||'يحدد لاحقاً'}
+📝 *التفاصيل:* ${details||'لا توجد تفاصيل إضافية'}
+
+👤 *بيانات البائع*
+الاسم: ${name}
+📱 رقم الجوال: ${phone}
+
+يرجى التواصل معي بخصوص عرض البيع. وشكراً لكم 🤍`;
+  let manager='';
+  try{manager=String(localStorage.getItem('as_whatsapp_v1')||'').replace(/[^0-9]/g,'')}catch(e){}
+  const url=manager
+    ? 'https://wa.me/'+manager+'?text='+encodeURIComponent(message)
+    : 'https://wa.me/?text='+encodeURIComponent(message);
+  location.href=url;
+}
+</script>
+</body>
+</html>
