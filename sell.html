@@ -25,6 +25,7 @@ main{max-width:620px;margin:20px auto;padding:0 14px 34px}
 .field textarea{min-height:105px;resize:vertical}
 .send{width:100%;border:0;border-radius:13px;background:#16834c;color:#fff;padding:15px;font-size:17px;font-weight:bold;cursor:pointer}
 .note{text-align:center;color:#748386;font-size:13px;line-height:1.7;margin:13px 0 0}
+#abuToast{position:fixed;z-index:99999;left:50%;bottom:24px;transform:translate(-50%,14px);width:min(92vw,360px);padding:11px 14px;border-radius:12px;background:#153f46;color:#fff;box-shadow:0 8px 24px #0002;font-size:14px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:.2s}#abuToast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -35,7 +36,7 @@ main{max-width:620px;margin:20px auto;padding:0 14px 34px}
 <main>
   <section class="intro">
     <h2>اعرض أغنامك للبيع</h2>
-    <p>أدخل معلومات الأغنام وسنجهز لك رسالة مرتبة لإرسالها عبر واتساب.</p>
+    <p>أدخل معلومات الأغنام، وسوف نتواصل معك لكي يتم وصولك إلى مشتري أسرع.</p>
   </section>
   <section class="form-card">
     <label class="field">ما هو الصنف؟
@@ -50,22 +51,34 @@ main{max-width:620px;margin:20px auto;padding:0 14px 34px}
     <label class="field">اسم البائع
       <input id="sn" type="text" autocomplete="name" placeholder="اكتب اسمك" required>
     </label>
-    <label class="field">رقم الجوال
-      <input id="sj" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required>
+    <label class="field">رقم الجوال اليمني
+      <div class="phone-row" dir="ltr" style="display:flex;gap:8px;align-items:center;margin-top:7px">
+        <span style="background:#edf4f2;border:1px solid #dce5e2;border-radius:12px;padding:13px 14px;font-weight:bold;color:#07566a;white-space:nowrap">+967</span>
+        <input id="sj" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="7XXXXXXXX" required style="flex:1;min-width:0;margin:0">
+      </div>
+      <small style="display:block;color:#748386;font-weight:normal;margin-top:6px">أدخل رقمك اليمني المكوّن من 9 أرقام ويبدأ بالرقم 7. سيُضاف مفتاح اليمن +967 تلقائياً.</small>
     </label>
     <button class="send" type="button" onclick="sendSell()">إرسال طلب البيع عبر واتساب</button>
     <p class="note">يمكنك إرسال صور وفيديو الأغنام مباشرة في محادثة واتساب بعد فتحها.</p>
   </section>
 </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script><script src="firebase-cloud.js"></script>
 <script>
 function goHome(){location.href='index.html'}
-function sendSell(){
+function sellToast(message){let n=document.getElementById('abuToast');if(!n){n=document.createElement('div');n.id='abuToast';document.body.appendChild(n)}n.textContent=message;n.classList.add('show');clearTimeout(window.sellToastTimer);window.sellToastTimer=setTimeout(()=>n.classList.remove('show'),3200)}
+async function sendSell(){
   const item=document.getElementById('si').value.trim();
   const price=document.getElementById('sp').value.trim();
   const details=document.getElementById('sd').value.trim();
   const name=document.getElementById('sn').value.trim();
-  const phone=document.getElementById('sj').value.trim();
-  if(!item||!name||!phone){alert('يرجى إدخال الصنف واسم البائع ورقم الجوال');return}
+  let phoneDigits=document.getElementById('sj').value.replace(/\\D/g,'');
+  if(phoneDigits.startsWith('00967'))phoneDigits=phoneDigits.slice(5);
+  else if(phoneDigits.startsWith('967'))phoneDigits=phoneDigits.slice(3);
+  if(phoneDigits.startsWith('0'))phoneDigits=phoneDigits.slice(1);
+  const phone='+967'+phoneDigits;
+  if(!item){sellToast('يرجى اختيار صنف الأغنام');document.getElementById('si').focus();return}
+  if(!name){sellToast('يرجى كتابة اسم البائع');document.getElementById('sn').focus();return}
+  if(!/^7[0-9]{8}$/.test(phoneDigits)){sellToast('أدخل رقم جوال يمني صحيحاً من 9 أرقام يبدأ بـ 7');document.getElementById('sj').focus();return}
   const message=`🌿 *طلب بيع أغنام – تطبيق أبو سلطان* 🌿
 ━━━━━━━━━━━━━━━━
 🐑 *الصنف:* ${item}
@@ -76,13 +89,13 @@ function sendSell(){
 الاسم: ${name}
 📱 رقم الجوال: ${phone}
 
-يرجى التواصل معي بخصوص عرض البيع. وشكراً لكم 🤍`;
-  let manager='';
-  try{manager=String(localStorage.getItem('as_whatsapp_v1')||'').replace(/[^0-9]/g,'')}catch(e){}
-  const url=manager
-    ? 'https://wa.me/'+manager+'?text='+encodeURIComponent(message)
-    : 'https://wa.me/?text='+encodeURIComponent(message);
-  location.href=url;
+وسوف نتواصل معك لكي يتم وصولك إلى مشتري أسرع. شكراً لثقتك بتطبيق أبو سلطان 🤍`;
+  const waWindow=window.open('about:blank','_blank');
+  if(!waWindow){sellToast('اسمح بفتح النوافذ المنبثقة لإرسال الطلب عبر واتساب');return}
+  sellToast('جارٍ تجهيز طلبك وفتح واتساب...');
+  let manager=window.abuGetManagerWhatsapp?await window.abuGetManagerWhatsapp():'';
+  if(!manager){waWindow.close();sellToast('رقم واتساب المدير غير محفوظ. احفظه من لوحة المدير ثم أعد المحاولة.');return}
+  waWindow.location.href='https://wa.me/'+manager+'?text='+encodeURIComponent(message);
 }
 </script>
 </body>
