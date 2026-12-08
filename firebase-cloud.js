@@ -33,7 +33,7 @@
     if (digits.startsWith('00967')) digits = digits.slice(2);
     if (digits.startsWith('0')) digits = digits.slice(1);
     if (digits.startsWith('7') && digits.length === 9) digits = '967' + digits;
-    if (/^9677\\d{8}$/.test(digits)) {
+    if (/^9677\d{8}$/.test(digits)) {
       try { localStorage.setItem('as_whatsapp_v1', JSON.stringify(digits)); } catch (_) {}
       return digits;
     }
