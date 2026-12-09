@@ -527,6 +527,32 @@ body.reels-open .reel-actions{bottom:calc(95px + env(safe-area-inset-bottom))!im
 }
 </style>
 
+
+<style id="reels-video-ux-improvements">
+/* مساحة الفيديو محسوبة حتى لا تتداخل مع التفاصيل أو شريط التنقل */
+#reelsViewer .reel video{inset:calc(env(safe-area-inset-top) + 66px) 0 calc(104px + env(safe-area-inset-bottom))!important;width:100%!important;height:calc(100% - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;max-height:72dvh!important;object-fit:contain!important;background:#080d0e!important;border-radius:14px!important}
+#reelsViewer .reel:after{inset:auto 0 78px!important;height:230px!important;background:linear-gradient(transparent,#000b)!important}
+#reelsViewer .reel-brand{top:calc(env(safe-area-inset-top) + 10px)!important}
+#reelsViewer .reel-title{right:14px!important;left:82px!important;bottom:calc(91px + env(safe-area-inset-bottom))!important;max-height:175px!important;overflow:hidden!important;text-align:right!important}
+#reelsViewer .reel-title b{font-size:16px!important;margin-bottom:3px!important}
+#reelsViewer .reel-title .reel-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;line-height:1.55;color:#f0f5f4;margin-top:5px;text-shadow:0 1px 4px #000}
+#reelsViewer .reel-title .reel-product-actions{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+#reelsViewer .reel-title .reel-product-actions button{border-radius:10px;padding:8px 11px;font-size:11px;background:#07566a;color:#fff;border:1px solid #ffffff55;box-shadow:0 3px 10px #0004}
+#reelsViewer .reel-title .reel-product-actions button.details{background:#fff;color:#07566a}
+#reelsViewer .reel-actions{bottom:calc(105px + env(safe-area-inset-bottom))!important;gap:8px!important}
+#reelsViewer .reel-actions button{width:43px!important;height:43px!important;border-radius:15px!important;background:rgba(12,37,42,.78)!important;border:1px solid #ffffff70!important;box-shadow:0 4px 12px #0005!important;font-size:0!important;backdrop-filter:blur(9px)!important}
+#reelsViewer .reel-actions button svg{width:23px;height:23px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#reelsViewer .reel-actions .reel-like-button[aria-pressed="true"]{color:#ff6680!important}
+#reelsViewer .reel-actions small{font-size:9px!important;margin: -5px 0 0!important}
+body.reels-open .nav,body.reels-open .nav.page-nav{height:82px!important;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:end!important;justify-items:center!important;background:#fff!important;border:0!important;border-radius:22px 22px 0 0!important;box-shadow:0 -5px 24px #183b3d12!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(94vw,700px)!important;max-width:700px!important;z-index:1200!important}
+body.reels-open .nav:before,body.reels-open .nav.page-nav:before{display:block!important;top:0!important;width:104px!important;height:52px!important;background:#f6f9f8!important;border-radius:0 0 52px 52px!important}
+body.reels-open .nav button,body.reels-open .nav.page-nav button{height:58px!important;color:#657579!important;background:transparent!important;justify-content:center!important;transform:none!important}
+body.reels-open .nav button small,body.reels-open .nav.page-nav button small{color:#657579!important;font-size:10px!important}
+body.reels-open .nav button.cart-nav,body.reels-open .nav.page-nav button.cart-nav{height:64px!important;transform:translateY(-15px)!important;align-self:start!important}
+body.reels-open .nav button.cart-nav .cart-icon,body.reels-open .nav.page-nav button.cart-nav .cart-icon{width:60px!important;height:60px!important;border-radius:19px!important;background:#07566a!important;color:#fff!important;font-size:29px!important}
+@media(max-height:700px){#reelsViewer .reel video{height:calc(100% - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;max-height:65dvh!important}#reelsViewer .reel-title{bottom:calc(88px + env(safe-area-inset-bottom))!important}#reelsViewer .reel-title .reel-description{-webkit-line-clamp:1}}
+</style>
+
 </head><body class="reels-open">
 <div id="reelsViewer" class="active" aria-label="فيديوهات تطبيق أبو سلطان"></div>
 <nav class="nav page-nav" aria-label="التنقل الرئيسي">
@@ -582,7 +608,7 @@ function watchReelLikes(id){
 function updateReelLikeUI(id){
  const node=[...document.querySelectorAll('#reelsViewer .reel')].find(x=>x.dataset.reel===id);if(!node)return;
  const state=reelLikeCache[id]||{count:0,liked:false},btn=node.querySelector('.reel-like-button'),label=node.querySelector('.reel-like-count');
- if(btn){btn.textContent=state.liked?'❤️':'🤍';btn.disabled=!reelAuthReady;btn.setAttribute('aria-pressed',String(state.liked));}
+ if(btn){btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>';btn.disabled=!reelAuthReady;btn.setAttribute('aria-pressed',String(state.liked));}
  if(label)label.textContent=state.count+' إعجاب';
 }
 function showLikeCloudError(){const hint=document.getElementById('reelCloudHint');if(hint)hint.textContent='تعذر الاتصال بسحابة الإعجابات. تحقق من اتصال الإنترنت وإعدادات Firebase.';}
@@ -599,7 +625,7 @@ function openReels(startId){
  const root=document.getElementById('reelsViewer');if(!root)return;
  const reels=getReels();document.body.classList.add('reels-open');root.classList.add('active');
  if(!reels.length){root.innerHTML='<button class="reel-close" onclick="closeReels()">×</button><div class="reels-empty"><div><div style="font-size:52px">🎬</div><h2>لا توجد فيديوهات حالياً</h2><p>ستظهر هنا تلقائياً فيديوهات الأصناف في تطبيق أبو سلطان.</p></div></div>';return;}
- root.innerHTML=`<button class="reel-close" onclick="closeReels()" aria-label="إغلاق">×</button><button class="reel-sound" onclick="toggleReelSound()" aria-label="الصوت">🔇</button><div id="reelCloudHint" style="position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 60px);right:12px;color:#fff;font-size:11px;text-shadow:0 1px 4px #000"></div><div class="reels-feed id="reelsFeed">${reels.map((r,i)=>reelMarkup(r,i)).join('')}</div>`;
+ root.innerHTML=`<button class="reel-close" onclick="closeReels()" aria-label="إغلاق">×</button><button class="reel-sound" onclick="toggleReelSound()" aria-label="الصوت">🔇</button><div id="reelCloudHint" style="position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 60px);right:12px;color:#fff;font-size:11px;text-shadow:0 1px 4px #000"></div><div class="reels-feed" id="reelsFeed">${reels.map((r,i)=>reelMarkup(r,i)).join('')}</div>`;
  const feed=document.getElementById('reelsFeed');
  if(startId){const idx=reels.findIndex(r=>r.productId===startId);if(idx>0)feed.children[idx].scrollIntoView();}
  setupReelPlayback();
@@ -607,14 +633,28 @@ function openReels(startId){
 }
 function reelMarkup(r,i){
  const likes=reelLikeCache[r.id]||{count:0,liked:false};
- return `<section class="reel" data-reel="${esc(r.id)}"><video src="${videoDeliveryUrl(r.url)}" playsinline webkit-playsinline loop muted autoplay preload="${i===0?'auto':'metadata'}"></video><div class="reel-brand"><img src="logo-mark.png" alt="شعار أبو سلطان"><strong>تطبيق أبو سلطان<br><small>بيع وشراء الأغنام</small></strong></div><div class="reel-title"><b>${esc(r.name)}</b><small>${esc(r.cat)}${r.price?' · '+money(r.price):''}</small></div><div class="reel-actions"><button class="reel-like-button" onclick="toggleReelLike('${esc(r.id)}')" aria-label="إعجاب" aria-pressed="${likes.liked}">${likes.liked?'❤️':'🤍'}</button><small class="reel-like-count">${likes.count} إعجاب</small><button onclick="shareReel('${esc(r.id)}')" aria-label="مشاركة">↗</button><small>مشاركة</small><button onclick="downloadReel('${esc(r.id)}')" aria-label="تحميل الفيديو">⬇</button><small>تحميل</small></div></section>`;
+ const product=R(K.p,[]).find(p=>String(p.id)===String(r.productId))||{};
+ const desc=product.desc||product.description||product.details||'';
+ const iconShare='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.1M8.7 13.3l6.6 4.1"/></svg>';
+ const iconDownload='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>';
+ const iconHeart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>';
+ return `<section class="reel" data-reel="${esc(r.id)}" data-product="${esc(r.productId)}"><video src="${videoDeliveryUrl(r.url)}" playsinline webkit-playsinline loop muted preload="${i===0?'metadata':'none'}"></video><div class="reel-brand"><img src="logo-mark.png" alt="شعار أبو سلطان"><strong>تطبيق أبو سلطان<br><small>بيع وشراء الأغنام</small></strong></div><div class="reel-title"><b>${esc(r.name)}</b><small>${esc(r.cat)}${r.price?' · '+money(r.price):''}</small>${desc?`<div class="reel-description">${esc(desc)}</div>`:''}<div class="reel-product-actions"><button onclick="addReelToCart('${esc(r.productId)}')">🛒 أضف إلى السلة</button><button class="details" onclick="openReelProduct('${esc(r.productId)}')">عرض التفاصيل</button></div></div><div class="reel-actions"><button class="reel-like-button" onclick="toggleReelLike('${esc(r.id)}')" aria-label="إعجاب" aria-pressed="${likes.liked}">${iconHeart}</button><small class="reel-like-count">${likes.count} إعجاب</small><button onclick="shareReel('${esc(r.id)}')" aria-label="مشاركة">${iconShare}</button><small>مشاركة</small><button onclick="downloadReel('${esc(r.id)}')" aria-label="تحميل الفيديو">${iconDownload}</button><small>تحميل</small></div></section>`;
 }
+function openReelProduct(id){location.href='product.html?id='+encodeURIComponent(id);}
+function addReelToCart(id){
+ const product=R(K.p,[]).find(p=>String(p.id)===String(id));if(!product){alert('تعذر العثور على المنتج. حدّث الصفحة وحاول مرة أخرى.');return;}
+ const cart=R(K.cart,[]);cart.push({id:product.id,condition:product.status||'حي'});W(K.cart,cart);refreshReelCartCount();
+ const btn=[...document.querySelectorAll('.reel[data-product="'+CSS.escape(String(id))+'"] .reel-product-actions button')][0];
+ if(btn){const old=btn.textContent;btn.textContent='✓ تمت الإضافة';btn.disabled=true;setTimeout(()=>{btn.textContent=old;btn.disabled=false;},1100);}
+}
+function refreshReelCartCount(){const count=R(K.cart,[]).length;document.querySelectorAll('#cc,.cart-count').forEach(el=>{el.textContent=count>99?'99+':(count?String(count):'');el.classList.toggle('has-items',count>0);});}
+
 function setupReelPlayback(){
  const root=document.getElementById('reelsViewer');if(!root)return;
  const videos=[...root.querySelectorAll('.reel video')];
  if(reelObserver)reelObserver.disconnect();
  reelObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>.65){v.muted=reelMuted;v.play().catch(()=>{});}else v.pause();
+  const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>.55){v.preload='auto';v.muted=reelMuted;v.play().catch(()=>{});}else{v.pause();}
  }),{root:document.getElementById('reelsFeed'),threshold:[.2,.65,.9]});
  videos.forEach(v=>reelObserver.observe(v));
 }
@@ -627,33 +667,34 @@ async function toggleReelLike(id){
  catch(e){console.error('تعذر حفظ الإعجاب في Firebase',e);showLikeCloudError();}
 }
 function refreshReel(id){updateReelLikeUI(id);}
-async function makeBrandedReelFile(r){
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw new Error('هذا المتصفح لا يدعم تجهيز الفيديو بعلامة مائية.');
- const video=document.createElement('video');video.crossOrigin='anonymous';video.playsInline=true;video.preload='auto';video.muted=false;video.src=videoDeliveryUrl(r.url);
- await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error('تعذر فتح الفيديو أو أن الاستضافة لا تسمح بمعالجته.'));});
- const width=720,height=1280,canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');
- const stream=canvas.captureStream(30);try{const sourceStream=video.captureStream?video.captureStream():video.mozCaptureStream?.();sourceStream?.getAudioTracks().forEach(t=>stream.addTrack(t));}catch(e){}
- const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!mime)throw new Error('صيغة تسجيل الفيديو غير مدعومة على هذا الجهاز.');
- const recorder=new MediaRecorder(stream,{mimeType:mime}),chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
- const logo=new Image();logo.src='logo-mark.png';try{await logo.decode();}catch(e){}
- let raf=0;const draw=()=>{ctx.fillStyle='#000';ctx.fillRect(0,0,width,height);const vw=video.videoWidth||width,vh=video.videoHeight||height,scale=Math.min(width/vw,height/vh),dw=vw*scale,dh=vh*scale;ctx.drawImage(video,(width-dw)/2,(height-dh)/2,dw,dh);
- const x=width-24,y=28;ctx.save();ctx.globalAlpha=.88;ctx.fillStyle='rgba(0,0,0,.48)';ctx.beginPath();ctx.roundRect(x-330,y,330,82,16);ctx.fill();if(logo.complete&&logo.naturalWidth){ctx.drawImage(logo,x-76,y+10,60,60);}ctx.fillStyle='#fff';ctx.textAlign='right';ctx.font='bold 27px Arial';ctx.fillText('تطبيق أبو سلطان',x-90,y+37);ctx.font='18px Arial';ctx.fillText('بيع وشراء الأغنام',x-90,y+65);ctx.restore();
- if(!video.paused&&!video.ended)raf=requestAnimationFrame(draw);};
- const stopped=new Promise(resolve=>recorder.onstop=()=>resolve());
- recorder.start(250);await video.play();draw();
- await new Promise((resolve,reject)=>{video.onended=resolve;video.onerror=()=>reject(new Error('حدث خطأ أثناء تجهيز الفيديو.'));});
- cancelAnimationFrame(raf);recorder.stop();await stopped;stream.getTracks().forEach(t=>t.stop());video.pause();
- return new File([new Blob(chunks,{type:mime})],`abu-sultan-${r.productId}.webm`,{type:mime});
+async function shareReel(id){
+ const r=getReels().find(x=>x.id===id);if(!r)return;
+ const shareUrl=location.origin+location.pathname+'?video='+encodeURIComponent(r.productId);
+ try{
+  if(navigator.share){await navigator.share({title:r.name+' | تطبيق أبو سلطان',text:'شاهد '+r.name+' في تطبيق أبو سلطان لبيع وشراء الأغنام',url:shareUrl});}
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareUrl);alert('تم نسخ رابط الفيديو. يمكنك مشاركته الآن.');}
+  else{window.open(r.url,'_blank','noopener');}
+ }catch(e){if(e.name!=='AbortError'){try{await navigator.clipboard.writeText(shareUrl);alert('تم نسخ رابط الفيديو للمشاركة.');}catch(_){alert('تعذرت المشاركة من هذا المتصفح.');}}}
 }
-async function shareReel(id){const r=getReels().find(x=>x.id===id);if(!r)return;try{const file=await makeBrandedReelFile(r);if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'تطبيق أبو سلطان',text:'شاهد الفيديو من تطبيق أبو سلطان'});}else{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);alert('تم تجهيز الفيديو بشعار التطبيق وتنزيله. يمكنك إرفاقه في واتساب.');}}catch(e){alert('لم نتمكن من تجهيز ومشاركة الفيديو بعلامة التطبيق: '+e.message+' تأكد من اتصال الفيديو بالإنترنت ثم جرّب مرة أخرى.');}}
-async function downloadReel(id){const r=getReels().find(x=>x.id===id);if(!r)return;try{const file=await makeBrandedReelFile(r),u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}catch(e){alert('تعذر تجهيز نسخة الفيديو التي تحمل شعار التطبيق: '+e.message);}}
+async function downloadReel(id){
+ const r=getReels().find(x=>x.id===id);if(!r)return;
+ const btn=document.querySelector('.reel[data-reel="'+CSS.escape(id)+'"] .reel-actions button[aria-label="تحميل الفيديو"]');
+ if(btn){btn.disabled=true;btn.style.opacity='.6';}
+ try{
+  const response=await fetch(r.url,{mode:'cors'});if(!response.ok)throw new Error('تعذر تنزيل الملف');
+  const blob=await response.blob();const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download='abu-sultan-'+String(r.productId)+'.'+((blob.type||'video/mp4').includes('webm')?'webm':'mp4');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+ }catch(e){const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.download='abu-sultan-'+r.productId;a.click();}
+ finally{if(btn){btn.disabled=false;btn.style.opacity='1';}}
+}
+
 </script>
 <script>
 (function(){
  startCloudReelLikes();
  const map={as_products_v2:'products',as_categories_v2:'categories',as_banks_v2:'banks',as_delivery_v1:'delivery',as_ads_v1:'ads',as_messages_v2:'messages',as_whatsapp_v1:'settings/whatsapp'};
  if(typeof abuSultanDb!=='undefined'&&abuSultanDb){Object.entries(map).forEach(([key,path])=>{abuSultanDb.ref('store/'+path).on('value',snap=>{if(snap.exists()){const next=JSON.stringify(snap.val());if(localStorage.getItem(key)!==next){localStorage.setItem(key,next);if(key==='as_products_v2')openReels();}}});});}
- openReels();
+ openReels(new URLSearchParams(location.search).get('video'));
 })();
 </script>
 </body></html>
