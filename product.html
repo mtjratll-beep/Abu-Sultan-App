@@ -182,12 +182,14 @@
 
 
 .product-detail-page .video-item{height:auto!important;min-height:0!important;display:flex;flex-direction:column;gap:0;margin-bottom:12px}.product-detail-page .video-item video{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#102b31}
+
+.wallet-nav-icon .wallet-icon-svg{width:28px;height:28px;display:block;flex:0 0 28px;color:#0b5963;stroke:currentColor}
 </style><body><div id="pageToast" class="page-toast">✓ تمت إضافة المنتج إلى السلة</div><main class="page-wrap"><div class="page-head"><button class="back-btn" onclick="location.href='index.html'">← رجوع للرئيسية</button><h1 class="page-title">تفاصيل المنتج</h1></div><section class="page-card" id="productContent">جاري تحميل المنتج...</section></main><nav class="nav page-nav" aria-label="التنقل الرئيسي">
  <button onclick="location.href='index.html'" aria-label="الصفحة الرئيسية"><span class="nav-icon">⌂</span><small>الرئيسية</small></button>
  <button onclick="location.href='reels.html'" aria-label="فيديوهات"><span class="nav-icon">▣</span><small>فيديوهات</small></button>
  <button class="cart-nav" onclick="location.href='cart.html'" aria-label="السلة"><span class="cart-icon">🛒</span><small>السلة</small><b id="cc" class="cart-count"></b></button>
- <button onclick="location.href='sell.html'" aria-label="بيع الأغنام"><span class="nav-icon">♧</span><small>بيع الأغنام</small></button>
- <button onclick="location.href='index.html#account'" aria-label="حسابي"><span class="nav-icon">♙</span><small>حسابي</small></button>
+ <button onclick="location.href='sell.html'" aria-label="بيع الأغنام"><span class="nav-icon wallet-nav-icon" aria-hidden="true"><svg class="wallet-icon-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 10.5V8.8A2.8 2.8 0 0 1 7.8 6h16.4A2.8 2.8 0 0 1 27 8.8v2.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5h21a2 2 0 0 1 2 2v11.2a2.3 2.3 0 0 1-2.3 2.3H7.3A2.3 2.3 0 0 1 5 23.7V10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5.5 10.5 20 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M21 17h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="17" r="1.25" fill="currentColor"/><path d="M9 4.5 16 2.5l5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>بيع الأغنام</small></button>
+ <button onclick="location.href='index.html?openAccount=1'" aria-label="حسابي"><span class="nav-icon">♙</span><small>حسابي</small></button>
 </nav><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script><script src="firebase-cloud.js"></script>
 <script>const K={p:'as_products_v2',cart:'as_cart_v2',bank:'as_banks_v2',me:'as_user_v2',delivery:'as_delivery_v1',sales:'as_sales_v2'};
 const R=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},W=(k,v)=>localStorage.setItem(k,JSON.stringify(v));

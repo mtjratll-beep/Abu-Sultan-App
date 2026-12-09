@@ -304,6 +304,24 @@
 #abuToast{position:fixed;z-index:99999;left:50%;bottom:92px;transform:translate(-50%,14px);width:min(92vw,360px);padding:11px 14px;border-radius:12px;background:#153f46;color:#fff;box-shadow:0 8px 24px #0002;font-size:14px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:.2s}
 #abuToast.show{opacity:1;transform:translate(-50%,0)}
 
+\n/* Final responsive reels layout: keep all product information and actions above the bottom navigation. */
+#reelsViewer{background:#fff!important}#reelsViewer .reels-feed,#reelsViewer .reel{background:#fff!important}
+#reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 86px)!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;width:100%!important;object-fit:contain!important;background:#fff!important}
+body.reels-open .nav,body.reels-open .nav.page-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important;background:#fff!important;z-index:1200!important;box-shadow:0 -5px 20px rgba(16,50,52,.08)!important}
+body.reels-open #reelsViewer .reel-title{right:14px!important;left:82px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;max-height:min(32vh,260px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:10px 12px!important;background:rgba(255,255,255,.97)!important;border:1px solid #e3ece9!important;border-radius:14px!important;box-shadow:0 4px 15px rgba(15,50,52,.10)!important;z-index:1100!important}
+body.reels-open #reelsViewer .reel-title b{font-size:16px!important;line-height:1.5!important}
+body.reels-open #reelsViewer .reel-title small,body.reels-open #reelsViewer .reel-title .reel-description{font-size:12px!important;line-height:1.65!important}
+body.reels-open #reelsViewer .reel-title .reel-description{-webkit-line-clamp:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:9px!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
+body.reels-open #reelsViewer .reel-actions{left:12px!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;gap:7px!important;z-index:1110!important}
+body.reels-open #reelsViewer .reel-actions button{width:44px!important;height:44px!important;border-radius:15px!important}
+body.reels-open #reelsViewer .reel-actions small{font-size:10px!important;margin:0!important}
+body.reels-open #reelsViewer .reel-brand{z-index:1115!important}
+@media(max-height:700px){body.reels-open #reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 70px)!important;bottom:calc(98px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}body.reels-open #reelsViewer .reel-title{bottom:calc(100px + env(safe-area-inset-bottom))!important;max-height:27vh!important}body.reels-open #reelsViewer .reel-actions{bottom:calc(170px + env(safe-area-inset-bottom))!important}}
+@media(min-width:700px){body.reels-open #reelsViewer .reel{width:100vw!important;max-width:none!important;margin:0!important}body.reels-open #reelsViewer .reel video{top:88px!important;bottom:104px!important;height:calc(100dvh - 192px)!important;width:100vw!important;max-width:none!important;object-fit:contain!important;background:#fff!important}body.reels-open #reelsViewer .reel-title{right:clamp(24px,5vw,90px)!important;left:auto!important;width:min(520px,52vw)!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;max-height:34vh!important}body.reels-open #reelsViewer .reel-actions{left:clamp(24px,5vw,90px)!important;bottom:calc(190px + env(safe-area-inset-bottom))!important}}
+
+.wallet-nav-icon .wallet-icon-svg{width:28px;height:28px;display:block;flex:0 0 28px;color:#0b5963;stroke:currentColor}
 </style>
 
 <style>
@@ -329,6 +347,23 @@ body.reels-open{overflow:hidden}
 #reelsViewer .reel-close{left:12px}#reelsViewer .reel-sound{left:62px}
 #reelsViewer .reels-empty{height:100%;display:grid;place-items:center;text-align:center;padding:30px;color:#fff}
 @media(min-width:700px){#reelsViewer .reel video{object-fit:contain}#reelsViewer .reel{max-width:620px;margin:auto}}
+
+/* Final responsive reels layout: keep all product information and actions above the bottom navigation. */
+#reelsViewer{background:#fff!important}#reelsViewer .reels-feed,#reelsViewer .reel{background:#fff!important}
+#reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 86px)!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;width:100%!important;object-fit:contain!important;background:#fff!important}
+body.reels-open .nav,body.reels-open .nav.page-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important;background:#fff!important;z-index:1200!important;box-shadow:0 -5px 20px rgba(16,50,52,.08)!important}
+body.reels-open #reelsViewer .reel-title{right:14px!important;left:82px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;max-height:min(32vh,260px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:10px 12px!important;background:rgba(255,255,255,.97)!important;border:1px solid #e3ece9!important;border-radius:14px!important;box-shadow:0 4px 15px rgba(15,50,52,.10)!important;z-index:1100!important}
+body.reels-open #reelsViewer .reel-title b{font-size:16px!important;line-height:1.5!important}
+body.reels-open #reelsViewer .reel-title small,body.reels-open #reelsViewer .reel-title .reel-description{font-size:12px!important;line-height:1.65!important}
+body.reels-open #reelsViewer .reel-title .reel-description{-webkit-line-clamp:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:9px!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
+body.reels-open #reelsViewer .reel-actions{left:12px!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;gap:7px!important;z-index:1110!important}
+body.reels-open #reelsViewer .reel-actions button{width:44px!important;height:44px!important;border-radius:15px!important}
+body.reels-open #reelsViewer .reel-actions small{font-size:10px!important;margin:0!important}
+body.reels-open #reelsViewer .reel-brand{z-index:1115!important}
+@media(max-height:700px){body.reels-open #reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 70px)!important;bottom:calc(98px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}body.reels-open #reelsViewer .reel-title{bottom:calc(100px + env(safe-area-inset-bottom))!important;max-height:27vh!important}body.reels-open #reelsViewer .reel-actions{bottom:calc(170px + env(safe-area-inset-bottom))!important}}
+@media(min-width:700px){body.reels-open #reelsViewer .reel{width:100vw!important;max-width:none!important;margin:0!important}body.reels-open #reelsViewer .reel video{top:88px!important;bottom:104px!important;height:calc(100dvh - 192px)!important;width:100vw!important;max-width:none!important;object-fit:contain!important;background:#fff!important}body.reels-open #reelsViewer .reel-title{right:clamp(24px,5vw,90px)!important;left:auto!important;width:min(520px,52vw)!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;max-height:34vh!important}body.reels-open #reelsViewer .reel-actions{left:clamp(24px,5vw,90px)!important;bottom:calc(190px + env(safe-area-inset-bottom))!important}}
 </style>
 
 <style>
@@ -344,6 +379,23 @@ body.reels-open .nav button.cart-nav .cart-icon{width:42px!important;height:42px
 body.reels-open .reel-title{bottom:calc(90px + env(safe-area-inset-bottom))!important}
 body.reels-open .reel-actions{bottom:calc(95px + env(safe-area-inset-bottom))!important}
 @media(min-width:700px){body.reels-open .nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(94vw,700px)!important;border-radius:18px 18px 0 0!important}}
+
+/* Final responsive reels layout: keep all product information and actions above the bottom navigation. */
+#reelsViewer{background:#fff!important}#reelsViewer .reels-feed,#reelsViewer .reel{background:#fff!important}
+#reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 86px)!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;width:100%!important;object-fit:contain!important;background:#fff!important}
+body.reels-open .nav,body.reels-open .nav.page-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important;background:#fff!important;z-index:1200!important;box-shadow:0 -5px 20px rgba(16,50,52,.08)!important}
+body.reels-open #reelsViewer .reel-title{right:14px!important;left:82px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;max-height:min(32vh,260px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:10px 12px!important;background:rgba(255,255,255,.97)!important;border:1px solid #e3ece9!important;border-radius:14px!important;box-shadow:0 4px 15px rgba(15,50,52,.10)!important;z-index:1100!important}
+body.reels-open #reelsViewer .reel-title b{font-size:16px!important;line-height:1.5!important}
+body.reels-open #reelsViewer .reel-title small,body.reels-open #reelsViewer .reel-title .reel-description{font-size:12px!important;line-height:1.65!important}
+body.reels-open #reelsViewer .reel-title .reel-description{-webkit-line-clamp:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:9px!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
+body.reels-open #reelsViewer .reel-actions{left:12px!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;gap:7px!important;z-index:1110!important}
+body.reels-open #reelsViewer .reel-actions button{width:44px!important;height:44px!important;border-radius:15px!important}
+body.reels-open #reelsViewer .reel-actions small{font-size:10px!important;margin:0!important}
+body.reels-open #reelsViewer .reel-brand{z-index:1115!important}
+@media(max-height:700px){body.reels-open #reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 70px)!important;bottom:calc(98px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}body.reels-open #reelsViewer .reel-title{bottom:calc(100px + env(safe-area-inset-bottom))!important;max-height:27vh!important}body.reels-open #reelsViewer .reel-actions{bottom:calc(170px + env(safe-area-inset-bottom))!important}}
+@media(min-width:700px){body.reels-open #reelsViewer .reel{width:100vw!important;max-width:none!important;margin:0!important}body.reels-open #reelsViewer .reel video{top:88px!important;bottom:104px!important;height:calc(100dvh - 192px)!important;width:100vw!important;max-width:none!important;object-fit:contain!important;background:#fff!important}body.reels-open #reelsViewer .reel-title{right:clamp(24px,5vw,90px)!important;left:auto!important;width:min(520px,52vw)!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;max-height:34vh!important}body.reels-open #reelsViewer .reel-actions{left:clamp(24px,5vw,90px)!important;bottom:calc(190px + env(safe-area-inset-bottom))!important}}
 </style>
 <style id="homepage-navigation-exact">
 /* Copied from the homepage navigation styles so the reels bar matches it exactly. */
@@ -454,6 +506,23 @@ body.reels-open .reel-actions{bottom:calc(95px + env(safe-area-inset-bottom))!im
 .nav{height:73px}
 .nav button small{font-size:9px}
 .nav button.cart-nav .cart-icon{width:42px;height:42px}
+
+/* Final responsive reels layout: keep all product information and actions above the bottom navigation. */
+#reelsViewer{background:#fff!important}#reelsViewer .reels-feed,#reelsViewer .reel{background:#fff!important}
+#reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 86px)!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;width:100%!important;object-fit:contain!important;background:#fff!important}
+body.reels-open .nav,body.reels-open .nav.page-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important;background:#fff!important;z-index:1200!important;box-shadow:0 -5px 20px rgba(16,50,52,.08)!important}
+body.reels-open #reelsViewer .reel-title{right:14px!important;left:82px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;max-height:min(32vh,260px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:10px 12px!important;background:rgba(255,255,255,.97)!important;border:1px solid #e3ece9!important;border-radius:14px!important;box-shadow:0 4px 15px rgba(15,50,52,.10)!important;z-index:1100!important}
+body.reels-open #reelsViewer .reel-title b{font-size:16px!important;line-height:1.5!important}
+body.reels-open #reelsViewer .reel-title small,body.reels-open #reelsViewer .reel-title .reel-description{font-size:12px!important;line-height:1.65!important}
+body.reels-open #reelsViewer .reel-title .reel-description{-webkit-line-clamp:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:9px!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
+body.reels-open #reelsViewer .reel-actions{left:12px!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;gap:7px!important;z-index:1110!important}
+body.reels-open #reelsViewer .reel-actions button{width:44px!important;height:44px!important;border-radius:15px!important}
+body.reels-open #reelsViewer .reel-actions small{font-size:10px!important;margin:0!important}
+body.reels-open #reelsViewer .reel-brand{z-index:1115!important}
+@media(max-height:700px){body.reels-open #reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 70px)!important;bottom:calc(98px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}body.reels-open #reelsViewer .reel-title{bottom:calc(100px + env(safe-area-inset-bottom))!important;max-height:27vh!important}body.reels-open #reelsViewer .reel-actions{bottom:calc(170px + env(safe-area-inset-bottom))!important}}
+@media(min-width:700px){body.reels-open #reelsViewer .reel{width:100vw!important;max-width:none!important;margin:0!important}body.reels-open #reelsViewer .reel video{top:88px!important;bottom:104px!important;height:calc(100dvh - 192px)!important;width:100vw!important;max-width:none!important;object-fit:contain!important;background:#fff!important}body.reels-open #reelsViewer .reel-title{right:clamp(24px,5vw,90px)!important;left:auto!important;width:min(520px,52vw)!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;max-height:34vh!important}body.reels-open #reelsViewer .reel-actions{left:clamp(24px,5vw,90px)!important;bottom:calc(190px + env(safe-area-inset-bottom))!important}}
 </style>
 
 <style id="reels-home-navigation-match">
@@ -525,6 +594,23 @@ body.reels-open .reel-actions{bottom:calc(95px + env(safe-area-inset-bottom))!im
 @media(min-width:700px){
  body.reels-open .nav,body.reels-open .nav.page-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(94vw,700px)!important;border-radius:22px 22px 0 0!important}
 }
+
+/* Final responsive reels layout: keep all product information and actions above the bottom navigation. */
+#reelsViewer{background:#fff!important}#reelsViewer .reels-feed,#reelsViewer .reel{background:#fff!important}
+#reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 86px)!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;width:100%!important;object-fit:contain!important;background:#fff!important}
+body.reels-open .nav,body.reels-open .nav.page-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important;background:#fff!important;z-index:1200!important;box-shadow:0 -5px 20px rgba(16,50,52,.08)!important}
+body.reels-open #reelsViewer .reel-title{right:14px!important;left:82px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;max-height:min(32vh,260px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:10px 12px!important;background:rgba(255,255,255,.97)!important;border:1px solid #e3ece9!important;border-radius:14px!important;box-shadow:0 4px 15px rgba(15,50,52,.10)!important;z-index:1100!important}
+body.reels-open #reelsViewer .reel-title b{font-size:16px!important;line-height:1.5!important}
+body.reels-open #reelsViewer .reel-title small,body.reels-open #reelsViewer .reel-title .reel-description{font-size:12px!important;line-height:1.65!important}
+body.reels-open #reelsViewer .reel-title .reel-description{-webkit-line-clamp:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:9px!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
+body.reels-open #reelsViewer .reel-actions{left:12px!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;gap:7px!important;z-index:1110!important}
+body.reels-open #reelsViewer .reel-actions button{width:44px!important;height:44px!important;border-radius:15px!important}
+body.reels-open #reelsViewer .reel-actions small{font-size:10px!important;margin:0!important}
+body.reels-open #reelsViewer .reel-brand{z-index:1115!important}
+@media(max-height:700px){body.reels-open #reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 70px)!important;bottom:calc(98px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}body.reels-open #reelsViewer .reel-title{bottom:calc(100px + env(safe-area-inset-bottom))!important;max-height:27vh!important}body.reels-open #reelsViewer .reel-actions{bottom:calc(170px + env(safe-area-inset-bottom))!important}}
+@media(min-width:700px){body.reels-open #reelsViewer .reel{width:100vw!important;max-width:none!important;margin:0!important}body.reels-open #reelsViewer .reel video{top:88px!important;bottom:104px!important;height:calc(100dvh - 192px)!important;width:100vw!important;max-width:none!important;object-fit:contain!important;background:#fff!important}body.reels-open #reelsViewer .reel-title{right:clamp(24px,5vw,90px)!important;left:auto!important;width:min(520px,52vw)!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;max-height:34vh!important}body.reels-open #reelsViewer .reel-actions{left:clamp(24px,5vw,90px)!important;bottom:calc(190px + env(safe-area-inset-bottom))!important}}
 </style>
 
 
@@ -551,6 +637,23 @@ body.reels-open .nav button small,body.reels-open .nav.page-nav button small{col
 body.reels-open .nav button.cart-nav,body.reels-open .nav.page-nav button.cart-nav{height:64px!important;transform:translateY(-15px)!important;align-self:start!important}
 body.reels-open .nav button.cart-nav .cart-icon,body.reels-open .nav.page-nav button.cart-nav .cart-icon{width:60px!important;height:60px!important;border-radius:19px!important;background:#07566a!important;color:#fff!important;font-size:29px!important}
 @media(max-height:700px){#reelsViewer .reel video{height:calc(100% - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;max-height:65dvh!important}#reelsViewer .reel-title{bottom:calc(88px + env(safe-area-inset-bottom))!important}#reelsViewer .reel-title .reel-description{-webkit-line-clamp:1}}
+
+/* Final responsive reels layout: keep all product information and actions above the bottom navigation. */
+#reelsViewer{background:#fff!important}#reelsViewer .reels-feed,#reelsViewer .reel{background:#fff!important}
+#reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 86px)!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;width:100%!important;object-fit:contain!important;background:#fff!important}
+body.reels-open .nav,body.reels-open .nav.page-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important;background:#fff!important;z-index:1200!important;box-shadow:0 -5px 20px rgba(16,50,52,.08)!important}
+body.reels-open #reelsViewer .reel-title{right:14px!important;left:82px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;max-height:min(32vh,260px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:10px 12px!important;background:rgba(255,255,255,.97)!important;border:1px solid #e3ece9!important;border-radius:14px!important;box-shadow:0 4px 15px rgba(15,50,52,.10)!important;z-index:1100!important}
+body.reels-open #reelsViewer .reel-title b{font-size:16px!important;line-height:1.5!important}
+body.reels-open #reelsViewer .reel-title small,body.reels-open #reelsViewer .reel-title .reel-description{font-size:12px!important;line-height:1.65!important}
+body.reels-open #reelsViewer .reel-title .reel-description{-webkit-line-clamp:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:9px!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
+body.reels-open #reelsViewer .reel-actions{left:12px!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;gap:7px!important;z-index:1110!important}
+body.reels-open #reelsViewer .reel-actions button{width:44px!important;height:44px!important;border-radius:15px!important}
+body.reels-open #reelsViewer .reel-actions small{font-size:10px!important;margin:0!important}
+body.reels-open #reelsViewer .reel-brand{z-index:1115!important}
+@media(max-height:700px){body.reels-open #reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 70px)!important;bottom:calc(98px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}body.reels-open #reelsViewer .reel-title{bottom:calc(100px + env(safe-area-inset-bottom))!important;max-height:27vh!important}body.reels-open #reelsViewer .reel-actions{bottom:calc(170px + env(safe-area-inset-bottom))!important}}
+@media(min-width:700px){body.reels-open #reelsViewer .reel{width:100vw!important;max-width:none!important;margin:0!important}body.reels-open #reelsViewer .reel video{top:88px!important;bottom:104px!important;height:calc(100dvh - 192px)!important;width:100vw!important;max-width:none!important;object-fit:contain!important;background:#fff!important}body.reels-open #reelsViewer .reel-title{right:clamp(24px,5vw,90px)!important;left:auto!important;width:min(520px,52vw)!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;max-height:34vh!important}body.reels-open #reelsViewer .reel-actions{left:clamp(24px,5vw,90px)!important;bottom:calc(190px + env(safe-area-inset-bottom))!important}}
 </style>
 
 </head><body class="reels-open">
@@ -559,8 +662,8 @@ body.reels-open .nav button.cart-nav .cart-icon,body.reels-open .nav.page-nav bu
  <button onclick="location.href='index.html'" aria-label="الصفحة الرئيسية"><span class="nav-icon">⌂</span><small>الرئيسية</small></button>
  <button onclick="location.href='reels.html'" aria-label="فيديوهات"><span class="nav-icon">▣</span><small>فيديوهات</small></button>
  <button class="cart-nav" onclick="location.href='cart.html'" aria-label="السلة"><span class="cart-icon">🛒</span><small>السلة</small><b id="cc" class="cart-count"></b></button>
- <button onclick="location.href='sell.html'" aria-label="بيع الأغنام"><span class="nav-icon">♧</span><small>بيع الأغنام</small></button>
- <button onclick="location.href='index.html#account'" aria-label="حسابي"><span class="nav-icon">♙</span><small>حسابي</small></button>
+ <button onclick="location.href='sell.html'" aria-label="بيع الأغنام"><span class="nav-icon wallet-nav-icon" aria-hidden="true"><svg class="wallet-icon-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 10.5V8.8A2.8 2.8 0 0 1 7.8 6h16.4A2.8 2.8 0 0 1 27 8.8v2.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5h21a2 2 0 0 1 2 2v11.2a2.3 2.3 0 0 1-2.3 2.3H7.3A2.3 2.3 0 0 1 5 23.7V10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5.5 10.5 20 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M21 17h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="17" r="1.25" fill="currentColor"/><path d="M9 4.5 16 2.5l5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>بيع الأغنام</small></button>
+ <button onclick="location.href='index.html?openAccount=1'" aria-label="حسابي"><span class="nav-icon">♙</span><small>حسابي</small></button>
 </nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -638,7 +741,7 @@ function reelMarkup(r,i){
  const iconShare='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.1M8.7 13.3l6.6 4.1"/></svg>';
  const iconDownload='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>';
  const iconHeart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>';
- return `<section class="reel" data-reel="${esc(r.id)}" data-product="${esc(r.productId)}"><video src="${videoDeliveryUrl(r.url)}" playsinline webkit-playsinline loop muted preload="${i===0?'metadata':'none'}"></video><div class="reel-brand"><img src="logo-mark.png" alt="شعار أبو سلطان"><strong>تطبيق أبو سلطان<br><small>بيع وشراء الأغنام</small></strong></div><div class="reel-title"><b>${esc(r.name)}</b><small>${esc(r.cat)}${r.price?' · '+money(r.price):''}</small>${desc?`<div class="reel-description">${esc(desc)}</div>`:''}<div class="reel-product-actions"><button onclick="addReelToCart('${esc(r.productId)}')">🛒 أضف إلى السلة</button><button class="details" onclick="openReelProduct('${esc(r.productId)}')">عرض التفاصيل</button></div></div><div class="reel-actions"><button class="reel-like-button" onclick="toggleReelLike('${esc(r.id)}')" aria-label="إعجاب" aria-pressed="${likes.liked}">${iconHeart}</button><small class="reel-like-count">${likes.count} إعجاب</small><button onclick="shareReel('${esc(r.id)}')" aria-label="مشاركة">${iconShare}</button><small>مشاركة</small><button onclick="downloadReel('${esc(r.id)}')" aria-label="تحميل الفيديو">${iconDownload}</button><small>تحميل</small></div></section>`;
+ return `<section class="reel" data-reel="${esc(r.id)}" data-product="${esc(r.productId)}"><video data-src="${videoDeliveryUrl(r.url)}" playsinline webkit-playsinline loop muted preload="none" aria-label="${esc(r.name)}"></video><div class="reel-brand"><img src="logo-mark.png" alt="شعار أبو سلطان"><strong>تطبيق أبو سلطان<br><small>بيع وشراء الأغنام</small></strong></div><div class="reel-title"><b>${esc(r.name)}</b><small>${esc(r.cat)}${r.price?' · '+money(r.price):''}</small>${desc?`<div class="reel-description">${esc(desc)}</div>`:''}<div class="reel-product-actions"><button onclick="addReelToCart('${esc(r.productId)}')">🛒 أضف إلى السلة</button><button class="details" onclick="openReelProduct('${esc(r.productId)}')">عرض التفاصيل</button></div></div><div class="reel-actions"><button class="reel-like-button" onclick="toggleReelLike('${esc(r.id)}')" aria-label="إعجاب" aria-pressed="${likes.liked}">${iconHeart}</button><small class="reel-like-count">${likes.count} إعجاب</small><button onclick="shareReel('${esc(r.id)}')" aria-label="مشاركة">${iconShare}</button><small>مشاركة</small><button onclick="downloadReel('${esc(r.id)}')" aria-label="تحميل الفيديو">${iconDownload}</button><small>تحميل</small></div></section>`;
 }
 function openReelProduct(id){location.href='product.html?id='+encodeURIComponent(id);}
 function addReelToCart(id){
@@ -654,7 +757,13 @@ function setupReelPlayback(){
  const videos=[...root.querySelectorAll('.reel video')];
  if(reelObserver)reelObserver.disconnect();
  reelObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>.55){v.preload='auto';v.muted=reelMuted;v.play().catch(()=>{});}else{v.pause();}
+  const v=entry.target;
+  if(entry.isIntersecting&&entry.intersectionRatio>.55){
+    if(!v.getAttribute('src')){v.src=v.dataset.src||'';v.load();}
+    v.muted=reelMuted;
+    const start=()=>v.play().catch(()=>{});
+    if(v.readyState>=2)start();else v.addEventListener('canplay',start,{once:true});
+  }else{v.pause();}
  }),{root:document.getElementById('reelsFeed'),threshold:[.2,.65,.9]});
  videos.forEach(v=>reelObserver.observe(v));
 }
@@ -748,6 +857,23 @@ body.reels-open .nav:before,body.reels-open .nav.page-nav:before{background:#f6f
  #reelsViewer .reel-title{bottom:max(112px,calc(112px + env(safe-area-inset-bottom)))!important;}
  #reelsViewer .reel-actions{bottom:max(132px,calc(132px + env(safe-area-inset-bottom)))!important;}
 }
+
+/* Final responsive reels layout: keep all product information and actions above the bottom navigation. */
+#reelsViewer{background:#fff!important}#reelsViewer .reels-feed,#reelsViewer .reel{background:#fff!important}
+#reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 86px)!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;width:100%!important;object-fit:contain!important;background:#fff!important}
+body.reels-open .nav,body.reels-open .nav.page-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important;background:#fff!important;z-index:1200!important;box-shadow:0 -5px 20px rgba(16,50,52,.08)!important}
+body.reels-open #reelsViewer .reel-title{right:14px!important;left:82px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;max-height:min(32vh,260px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:10px 12px!important;background:rgba(255,255,255,.97)!important;border:1px solid #e3ece9!important;border-radius:14px!important;box-shadow:0 4px 15px rgba(15,50,52,.10)!important;z-index:1100!important}
+body.reels-open #reelsViewer .reel-title b{font-size:16px!important;line-height:1.5!important}
+body.reels-open #reelsViewer .reel-title small,body.reels-open #reelsViewer .reel-title .reel-description{font-size:12px!important;line-height:1.65!important}
+body.reels-open #reelsViewer .reel-title .reel-description{-webkit-line-clamp:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:9px!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
+body.reels-open #reelsViewer .reel-actions{left:12px!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;gap:7px!important;z-index:1110!important}
+body.reels-open #reelsViewer .reel-actions button{width:44px!important;height:44px!important;border-radius:15px!important}
+body.reels-open #reelsViewer .reel-actions small{font-size:10px!important;margin:0!important}
+body.reels-open #reelsViewer .reel-brand{z-index:1115!important}
+@media(max-height:700px){body.reels-open #reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 70px)!important;bottom:calc(98px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}body.reels-open #reelsViewer .reel-title{bottom:calc(100px + env(safe-area-inset-bottom))!important;max-height:27vh!important}body.reels-open #reelsViewer .reel-actions{bottom:calc(170px + env(safe-area-inset-bottom))!important}}
+@media(min-width:700px){body.reels-open #reelsViewer .reel{width:100vw!important;max-width:none!important;margin:0!important}body.reels-open #reelsViewer .reel video{top:88px!important;bottom:104px!important;height:calc(100dvh - 192px)!important;width:100vw!important;max-width:none!important;object-fit:contain!important;background:#fff!important}body.reels-open #reelsViewer .reel-title{right:clamp(24px,5vw,90px)!important;left:auto!important;width:min(520px,52vw)!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;max-height:34vh!important}body.reels-open #reelsViewer .reel-actions{left:clamp(24px,5vw,90px)!important;bottom:calc(190px + env(safe-area-inset-bottom))!important}}
 </style>
 
 
@@ -788,4 +914,21 @@ body.reels-open .nav:before,body.reels-open .nav.page-nav:before{background:#f6f
  body.reels-open #reelsViewer .reel-actions{bottom:124px!important;}
  body.reels-open .nav,body.reels-open .nav.page-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(94vw,700px)!important;max-width:700px!important;}
 }
+
+/* Final responsive reels layout: keep all product information and actions above the bottom navigation. */
+#reelsViewer{background:#fff!important}#reelsViewer .reels-feed,#reelsViewer .reel{background:#fff!important}
+#reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 86px)!important;bottom:calc(104px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;width:100%!important;object-fit:contain!important;background:#fff!important}
+body.reels-open .nav,body.reels-open .nav.page-nav{height:calc(88px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important;background:#fff!important;z-index:1200!important;box-shadow:0 -5px 20px rgba(16,50,52,.08)!important}
+body.reels-open #reelsViewer .reel-title{right:14px!important;left:82px!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;max-height:min(32vh,260px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:10px 12px!important;background:rgba(255,255,255,.97)!important;border:1px solid #e3ece9!important;border-radius:14px!important;box-shadow:0 4px 15px rgba(15,50,52,.10)!important;z-index:1100!important}
+body.reels-open #reelsViewer .reel-title b{font-size:16px!important;line-height:1.5!important}
+body.reels-open #reelsViewer .reel-title small,body.reels-open #reelsViewer .reel-title .reel-description{font-size:12px!important;line-height:1.65!important}
+body.reels-open #reelsViewer .reel-title .reel-description{-webkit-line-clamp:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:9px!important}
+body.reels-open #reelsViewer .reel-title .reel-product-actions button{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}
+body.reels-open #reelsViewer .reel-actions{left:12px!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;gap:7px!important;z-index:1110!important}
+body.reels-open #reelsViewer .reel-actions button{width:44px!important;height:44px!important;border-radius:15px!important}
+body.reels-open #reelsViewer .reel-actions small{font-size:10px!important;margin:0!important}
+body.reels-open #reelsViewer .reel-brand{z-index:1115!important}
+@media(max-height:700px){body.reels-open #reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 70px)!important;bottom:calc(98px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}body.reels-open #reelsViewer .reel-title{bottom:calc(100px + env(safe-area-inset-bottom))!important;max-height:27vh!important}body.reels-open #reelsViewer .reel-actions{bottom:calc(170px + env(safe-area-inset-bottom))!important}}
+@media(min-width:700px){body.reels-open #reelsViewer .reel{width:100vw!important;max-width:none!important;margin:0!important}body.reels-open #reelsViewer .reel video{top:88px!important;bottom:104px!important;height:calc(100dvh - 192px)!important;width:100vw!important;max-width:none!important;object-fit:contain!important;background:#fff!important}body.reels-open #reelsViewer .reel-title{right:clamp(24px,5vw,90px)!important;left:auto!important;width:min(520px,52vw)!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;max-height:34vh!important}body.reels-open #reelsViewer .reel-actions{left:clamp(24px,5vw,90px)!important;bottom:calc(190px + env(safe-area-inset-bottom))!important}}
 </style>

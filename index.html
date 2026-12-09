@@ -304,6 +304,8 @@
 #abuToast{position:fixed;z-index:99999;left:50%;bottom:92px;transform:translate(-50%,14px);width:min(92vw,360px);padding:11px 14px;border-radius:12px;background:#153f46;color:#fff;box-shadow:0 8px 24px #0002;font-size:14px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:.2s}
 #abuToast.show{opacity:1;transform:translate(-50%,0)}
 
+
+.wallet-nav-icon .wallet-icon-svg{width:28px;height:28px;display:block;flex:0 0 28px;color:#0b5963;stroke:currentColor}
 </style>
 
 <style>
@@ -392,8 +394,8 @@ body.reels-open{overflow:hidden}
  <button onclick="location.href='index.html'" aria-label="الصفحة الرئيسية"><span class="nav-icon">⌂</span><small>الرئيسية</small></button>
  <button onclick="location.href='reels.html'" aria-label="فيديوهات"><span class="nav-icon">▣</span><small>فيديوهات</small></button>
  <button class="cart-nav" onclick="location.href='cart.html'" aria-label="السلة"><span class="cart-icon">🛒</span><small>السلة</small><b id="cc" class="cart-count"></b></button>
- <button onclick="location.href='sell.html'" aria-label="بيع الأغنام"><span class="nav-icon">♧</span><small>بيع الأغنام</small></button>
- <button onclick="location.href='index.html#account'" aria-label="حسابي"><span class="nav-icon">♙</span><small>حسابي</small></button>
+ <button onclick="location.href='sell.html'" aria-label="بيع الأغنام"><span class="nav-icon wallet-nav-icon" aria-hidden="true"><svg class="wallet-icon-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 10.5V8.8A2.8 2.8 0 0 1 7.8 6h16.4A2.8 2.8 0 0 1 27 8.8v2.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5h21a2 2 0 0 1 2 2v11.2a2.3 2.3 0 0 1-2.3 2.3H7.3A2.3 2.3 0 0 1 5 23.7V10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5.5 10.5 20 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M21 17h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="17" r="1.25" fill="currentColor"/><path d="M9 4.5 16 2.5l5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>بيع الأغنام</small></button>
+ <button onclick="account()" aria-label="حسابي"><span class="nav-icon">♙</span><small>حسابي</small></button>
 </nav>
 <div id="reelsViewer" aria-label="فيديوهات الريلز"></div>
 <div class="modal" id="modal" onclick="if(event.target===this)close()"><div class="sheet"><button class="close" onclick="home()" aria-label="العودة إلى الصفحة الرئيسية">×</button><div id="body"></div></div></div>
@@ -614,5 +616,9 @@ setTimeout(()=>{const splash=$('splash');if(splash){splash.style.opacity='0';spl
  skipBtn.addEventListener('click',()=>{bar.classList.remove('show');localStorage.setItem('abuInstallPromptSkipped','1');});
  if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 })();
+</script>
+
+<script>
+window.addEventListener('load',()=>{try{if(new URLSearchParams(location.search).get('openAccount')==='1'){history.replaceState({},'',location.pathname);if(typeof account==='function')account();}}catch(e){console.error('تعذر فتح نافذة الحساب',e);}});
 </script>
 </body></html>
