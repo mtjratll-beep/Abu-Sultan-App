@@ -529,6 +529,21 @@ ${a.map((p,i)=>`${i+1}- ${p.name}\nالسعر: ${money(p.price)}`).join('\n\n')}
  waWindow.location.href='https://wa.me/'+managerNumber+'?text='+encodeURIComponent(msg);
  W(K.cart,[]);close();render();
 }
+async function saveCustomerProfile(user, profile={}){
+  const record={
+    uid:user.uid,
+    name:profile.name||user.displayName||user.email||'عميل جديد',
+    phone:profile.phone||'',
+    email:user.email||profile.email||'',
+    photoURL:user.photoURL||profile.photoURL||'',
+    provider:(user.providerData||[]).some(p=>p.providerId==='google.com')?'google':'password',
+    loginMethod:(user.providerData||[]).some(p=>p.providerId==='google.com')?'Google':'البريد الإلكتروني وكلمة المرور',
+    createdAt:profile.createdAt||new Date().toISOString(),
+    updatedAt:new Date().toISOString()
+  };
+  await window.abuSultanDb.ref('store/users/'+user.uid).update(record);
+  const local={...record}; W(K.me,local); return local;
+}
 async function googleSignIn(){
   try{
     if(!window.firebase || !firebase.auth || !window.abuSultanFirebaseConfig) throw new Error('تعذر تحميل إعدادات Firebase Authentication.');
@@ -538,8 +553,11 @@ async function googleSignIn(){
     const result=await firebase.auth().signInWithPopup(provider);
     const g=result.user;
     if(!g) throw new Error('لم يتم استلام بيانات حساب Google.');
-    const u={uid:g.uid,name:g.displayName||g.email||'مستخدم Google',phone:'',email:g.email||'',photoURL:g.photoURL||'',provider:'google'};
-    W(K.me,u); close(); render();
+    const snap=await window.abuSultanDb.ref('store/users/'+g.uid).once('value');
+    const saved=snap.val()||{};
+    const u=await saveCustomerProfile(g,{...saved,name:g.displayName||saved.name||g.email,phone:saved.phone||'',createdAt:saved.createdAt||new Date().toISOString()});
+    close(); render();
+    if(!u.phone) setTimeout(()=>{if(typeof show==='function')show(`<h2>إكمال بيانات الحساب</h2><p>أضف رقم جوالك ليظهر كاملاً في حسابك.</p><label class="field">رقم الجوال<input id="customerPhone" type="tel" value="" placeholder="رقم الجوال مع مفتاح الدولة"></label><button onclick="saveCustomerPhone()">حفظ الرقم</button>`);},150);
   }catch(e){
     console.error('Google sign-in failed:',e);
     let msg='تعذر تسجيل الدخول بواسطة Google. تحقق من اتصال الإنترنت وإعدادات Firebase.';
@@ -551,15 +569,66 @@ async function googleSignIn(){
     alert(msg+(e.code?'\n('+e.code+')':''));
   }
 }
-function account(){let u=R(K.me,null);if((u?.name&&u?.phone)||(u?.provider==='google'&&u?.email))return show(`<h2>حسابي</h2><p>${esc(u.name)} · ${esc(u.email)} · ${esc(u.phone)}</p><button onclick="W(K.me,null);close();render()">تسجيل الخروج</button>`);show(`<h2>تسجيل الدخول</h2><label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني"></label><label class="field">كلمة المرور<input id="pass" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></label><div class="actions"><button onclick="auth()">تسجيل الدخول</button><button class="gold" onclick="registerForm()">إنشاء حساب جديد</button></div><button type="button" class="google-auth-btn" onclick="googleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.94c4.48-4.14 7.15-10.24 7.15-17.59z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.66-5.94c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>المتابعة باستخدام Google</span></button>`)}
+async function saveCustomerPhone(){
+ const phone=$('customerPhone')?.value.trim()||''; if(!phone)return alert('أدخل رقم الجوال');
+ const user=firebase.auth().currentUser;if(!user)return alert('سجل الدخول أولاً');
+ try{await window.abuSultanDb.ref('store/users/'+user.uid).update({phone,updatedAt:new Date().toISOString()});const u={...R(K.me,{}),phone};W(K.me,u);close();render();alert('تم حفظ رقم الجوال');}catch(e){alert('تعذر حفظ رقم الجوال: '+(e.message||e));}
+}
+
+function account(){let u=R(K.me,null);if((u?.name&&u?.phone)||(u?.provider==='google'&&u?.email))return show(`<h2>حسابي</h2><p>${esc(u.name)} · ${esc(u.email)} · ${esc(u.phone)}</p><button onclick="firebase.auth().signOut().finally(()=>{W(K.me,null);close();render()})">تسجيل الخروج</button>`);show(`<h2>تسجيل الدخول</h2><label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني"></label><label class="field">كلمة المرور<input id="pass" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></label><div class="actions"><button onclick="auth()">تسجيل الدخول</button><button class="gold" onclick="registerForm()">إنشاء حساب جديد</button></div><button type="button" class="google-auth-btn" onclick="googleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.94c4.48-4.14 7.15-10.24 7.15-17.59z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.66-5.94c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>المتابعة باستخدام Google</span></button>`)}
 function registerForm(){show(`<h2>إنشاء حساب جديد</h2><label class="field">الاسم الكامل<input id="regName" type="text" autocomplete="name" placeholder="اكتب اسمك الكامل" required></label><label class="field">رقم الجوال اليمني
 <div style="display:flex;gap:8px;direction:rtl;align-items:center">
 <span style="padding:12px 10px;background:#f1f5f9;border:1px solid #d8e0e5;border-radius:10px;font-weight:800;white-space:nowrap">+967</span>
 <input id="regPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" pattern="[0-9]{9}" placeholder="اكتب رقمك اليمني 9 أرقام" required style="min-width:0;flex:1">
 </div></label><label class="field">البريد الإلكتروني<input id="regEmail" type="email" autocomplete="email" placeholder="example@email.com" required></label><label class="field">كلمة المرور<input id="regPass" type="password" autocomplete="new-password" minlength="6" placeholder="6 أحرف على الأقل" required></label><div class="actions"><button class="gold" onclick="registerAccount()">إنشاء الحساب</button><button class="light" onclick="account()">رجوع لتسجيل الدخول</button></div><button type="button" class="google-auth-btn" onclick="googleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.94c4.48-4.14 7.15-10.24 7.15-17.59z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.66-5.94c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>المتابعة باستخدام Google</span></button>`)}
-function auth(){let email=$('email').value.trim().toLowerCase(),pass=$('pass').value,users=R(K.u,[]);if(!email||pass.length<6)return alert('أدخل البريد الإلكتروني وكلمة مرور من 6 أحرف على الأقل');let u=users.find(x=>x.email===email&&x.pass===pass);if(!u)return alert('بيانات تسجيل الدخول غير صحيحة');W(K.me,u);close();render()}
-function registerAccount(){let name=$('regName').value.trim(),phoneRest=$('regPhone').value.replace(/\D/g,''),phone='+967'+phoneRest,email=$('regEmail').value.trim().toLowerCase(),pass=$('regPass').value,users=R(K.u,[]);if(!name||!phoneRest||!email||!pass)return alert('يرجى تعبئة جميع الحقول');if(!/^[0-9]{9}$/.test(phoneRest))return alert('أدخل رقم الجوال اليمني المكوّن من 9 أرقام');if(!/^\S+@\S+\.\S+$/.test(email))return alert('أدخل بريداً إلكترونياً صحيحاً');if(pass.length<6)return alert('كلمة المرور يجب أن تكون 6 أحرف على الأقل');if(users.some(x=>x.email===email))return alert('هذا البريد مسجل مسبقاً، سجل الدخول بدلاً من ذلك');let u={name,phone,email,pass};W(K.u,[...users,u]);W(K.me,u);close();render();alert('تم إنشاء الحساب بنجاح')}
-function profile(){let u={...R(K.me,{}),name:$('pname')?.value||'',phone:$('pphone')?.value||''};if(!u.name||!u.phone)return alert('أدخل الاسم ورقم الجوال');W(K.me,u);W(K.u,R(K.u,[]).map(x=>x.email===u.email?u:x));close();render()}
+async function auth(){
+ const email=$('email').value.trim().toLowerCase(),pass=$('pass').value;
+ if(!email||pass.length<6)return alert('أدخل البريد الإلكتروني وكلمة المرور');
+ try{
+  const cred=await firebase.auth().signInWithEmailAndPassword(email,pass);
+  const snap=await window.abuSultanDb.ref('store/users/'+cred.user.uid).once('value');
+  const saved=snap.val()||{};
+  const u=await saveCustomerProfile(cred.user,{...saved,email,createdAt:saved.createdAt||cred.user.metadata.creationTime||new Date().toISOString()});
+  close();render();
+ }catch(e){
+  // Migrate accounts created by the older local-only login flow into Firebase Authentication.
+  const legacy=R(K.u,[]).find(x=>String(x.email||'').toLowerCase()===email&&x.pass===pass);
+  if(legacy && (e.code==='auth/user-not-found'||e.code==='auth/invalid-credential')){
+   try{
+    const migrated=await firebase.auth().createUserWithEmailAndPassword(email,pass);
+    await migrated.user.updateProfile({displayName:legacy.name||''});
+    const profile=await saveCustomerProfile(migrated.user,{name:legacy.name||email,phone:legacy.phone||'',email,createdAt:legacy.createdAt||migrated.user.metadata.creationTime||new Date().toISOString()});
+    W(K.u,R(K.u,[]).map(x=>x.email===email?{uid:profile.uid,name:profile.name,phone:profile.phone,email:profile.email,provider:'password'}:x));
+    close();render();alert('تم نقل حسابك القديم وحفظه بنجاح.');return;
+   }catch(migrationError){console.error('Legacy account migration failed',migrationError);}
+  }
+  const msgs={'auth/user-not-found':'لا يوجد حساب بهذا البريد. أنشئ حساباً جديداً.','auth/wrong-password':'كلمة المرور غير صحيحة.','auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/too-many-requests':'محاولات كثيرة. حاول لاحقاً.','auth/network-request-failed':'تحقق من اتصال الإنترنت.'};
+  alert(msgs[e.code]||('تعذر تسجيل الدخول: '+(e.message||e)));
+ }
+}
+async function registerAccount(){
+ const name=$('regName').value.trim(),phoneRest=$('regPhone').value.replace(/\D/g,''),phone='+967'+phoneRest,email=$('regEmail').value.trim().toLowerCase(),pass=$('regPass').value;
+ if(!name||!phoneRest||!email||!pass)return alert('يرجى تعبئة جميع الحقول');
+ if(!/^[0-9]{9}$/.test(phoneRest))return alert('أدخل رقم الجوال اليمني المكوّن من 9 أرقام');
+ if(!/^\S+@\S+\.\S+$/.test(email))return alert('أدخل بريداً إلكترونياً صحيحاً');
+ if(pass.length<6)return alert('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+ try{
+  const cred=await firebase.auth().createUserWithEmailAndPassword(email,pass);
+  await cred.user.updateProfile({displayName:name});
+  const u=await saveCustomerProfile(cred.user,{name,phone,email,createdAt:cred.user.metadata.creationTime||new Date().toISOString()});
+  close();render();alert('تم إنشاء الحساب وحفظ بيانات العميل بنجاح');
+ }catch(e){
+  const msgs={'auth/email-already-in-use':'هذا البريد مسجل مسبقاً، سجل الدخول بدلاً من ذلك.','auth/weak-password':'كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.','auth/invalid-email':'البريد الإلكتروني غير صحيح.','auth/network-request-failed':'تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.'};
+  alert(msgs[e.code]||('تعذر إنشاء الحساب: '+(e.message||e)));
+ }
+}
+async function profile(){
+ let u={...R(K.me,{}),name:$('pname')?.value||'',phone:$('pphone')?.value||''};
+ if(!u.name||!u.phone)return alert('أدخل الاسم ورقم الجوال');
+ const user=firebase.auth().currentUser;if(!user)return alert('يرجى تسجيل الدخول مجدداً');
+ try{await user.updateProfile({displayName:u.name});await window.abuSultanDb.ref('store/users/'+user.uid).update({name:u.name,phone:u.phone,email:user.email||'',updatedAt:new Date().toISOString()});W(K.me,u);close();render();alert('تم تحديث بيانات الحساب');}catch(e){alert('تعذر تحديث البيانات: '+(e.message||e));}
+}
+
 function messages(){let a=R(K.msg,[]);a.forEach(m=>m.read=true);W(K.msg,a);show('<h2>الرسائل</h2>'+a.slice().reverse().map(m=>`<div class="item"><b>${esc(m.title)}</b><p>${esc(m.body)}</p></div>`).join('')||'لا توجد رسائل');render()}
 function sell(){show(`<h2>طلب بيع</h2><label class="field">ما هو الصنف؟<input id="si"></label><label class="field">كم السعر؟<input id="sp" type="number"></label><label class="field">التفاصيل<textarea id="sd"></textarea></label><label class="field">الاسم<input id="sn"></label><label class="field">رقم الجوال<input id="sj"></label><button class="wa" onclick="sendSell()">إرسال الطلب عبر واتساب</button><p class="muted">يرجى تزويدنا بالفيديو والصور عبر المحادثة.</p>`)}
 async function sendSell(){

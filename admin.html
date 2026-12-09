@@ -2,11 +2,11 @@
 body{margin:0;background:#f4f7f6;font:15px Tahoma;color:#234}header,.box{background:white;padding:17px;border:1px solid #e1e9e6;border-radius:13px;margin:13px}header{border-radius:0;display:flex;justify-content:space-between}main{max-width:1050px;margin:20px auto}.hidden{display:none!important}h2{color:#07566a}label{display:grid;gap:6px;margin:12px 0;font-weight:bold}input,select,textarea{padding:11px;border:1px solid #dce5e2;border-radius:8px;width:100%;box-sizing:border-box}textarea{min-height:75px}button{padding:11px 15px;border:0;border-radius:9px;background:#07566a;color:white;font-weight:bold;margin:3px;cursor:pointer}.light{background:#eaf1ef;color:#07566a}.danger{background:#f8e8e6;color:#a33}.gold{background:#d5ad49;color:#233}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{border:1px solid #e1e9e6;border-radius:10px;padding:10px;margin:8px 0;display:flex;gap:8px;align-items:center}.item img{width:60px;height:55px;object-fit:cover}.item div{flex:1}.muted{font-size:12px;color:#789}@media(max-width:650px){.cols{grid-template-columns:1fr}}
 </style><body><header><b style="color:#07566a;font-size:21px">لوحة مدير تطبيق أبو سلطان لبيع وشراء الأغنام</b><a href="index.html">العودة للمتجر</a></header><main>
 <section id="login" class="box" style="max-width:400px;margin:60px auto"><h2>دخول المدير</h2><label>كلمة المرور<input id="pass" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></label><button onclick="enter()">دخول</button><button class="light" type="button" onclick="resetManagerPassword()">نسيت كلمة المرور؟ إرسال رابط استعادة</button><p id="err"></p></section>
-<section id="dash" class="hidden"><h2>إدارة التطبيق</h2><div><button onclick="tab('products')">المنتجات والأقسام</button><button onclick="tab('messages')">الرسائل</button><button onclick="tab('banks')">الحسابات والبنوك</button><button onclick="tab('members')">المستخدمون</button><button onclick="tab('delivery')">التوصيل</button><button onclick="tab('ads')">الإعلانات</button><button class="light" onclick="managerAuth.signOut().finally(()=>location.reload())">خروج</button></div>
-<div id="products" class="cols"><div class="box"><h2>إضافة أو تعديل منتج</h2><input id="pid" type="hidden"><label>اسم المنتج<input id="name"></label><label>القسم<select id="cat"></select></label><label>السعر قبل الخصم<input id="oldPrice" type="number" min="0" placeholder="اختياري"></label><label>السعر بعد الخصم<input id="price" type="number" min="0"></label><label>عملة هذا المنتج<select id="productCurrency"><option value="SAR">ريال سعودي (ر.س)</option><option value="YER">ريال يمني (ر.ي)</option></select></label><label>المواصفات<textarea id="desc"></textarea></label><label>الحالة<select id="status"><option>حي</option><option>مذبوح</option></select></label><label>صورة الواجهة<input id="img" type="file" accept="image/*"></label><label>فيديوهات المنتج (يمكن اختيار حتى 5 فيديوهات دفعة واحدة)<input id="vid" type="file" accept="video/*" multiple></label><p id="videoStatus" class="muted">سيتم ضغط الفيديو تلقائياً قبل الرفع، مع الاحتفاظ بالفيديوهات السابقة عند تعديل المنتج.</p><div id="existingVideoList" class="muted"></div><button onclick="save()">حفظ المنتج</button><hr><h2>إضافة قسم</h2><input id="newcat" placeholder="اسم القسم"><button onclick="addcat()">إضافة</button><div id="catlist"></div></div><div class="box"><h2>المنتجات</h2><div id="plist"></div></div></div>
+<section id="dash" class="hidden"><h2>إدارة التطبيق</h2><div><button onclick="tab('products')">المنتجات والأقسام</button><button onclick="tab('messages')">الرسائل</button><button onclick="tab('banks')">الحسابات والبنوك</button><button onclick="tab('members')">العملاء المسجلون</button><button onclick="tab('delivery')">التوصيل</button><button onclick="tab('ads')">الإعلانات</button><button class="light" onclick="managerAuth.signOut().finally(()=>location.reload())">خروج</button></div>
+<div id="products" class="cols"><div class="box"><h2>إضافة أو تعديل منتج</h2><input id="pid" type="hidden"><label>اسم المنتج<input id="name"></label><label>القسم<select id="cat"></select></label><label>السعر قبل الخصم<input id="oldPrice" type="number" min="0" placeholder="اختياري"></label><label>السعر بعد الخصم<input id="price" type="number" min="0"></label><label>عملة هذا المنتج<select id="productCurrency"><option value="SAR">ريال سعودي (ر.س)</option><option value="YER">ريال يمني (ر.ي)</option></select></label><label>المواصفات<textarea id="desc"></textarea></label><label>الحالة<select id="status"><option>حي</option><option>مذبوح</option></select></label><label>صورة الواجهة<input id="img" type="file" accept="image/*"></label><label>فيديوهات المنتج (يمكن اختيار حتى 5 فيديوهات دفعة واحدة)<input id="vid" type="file" accept="video/*" multiple></label><p id="videoStatus" class="muted">سيتم ضغط الفيديو تلقائياً قبل الرفع، مع الاحتفاظ بالفيديوهات السابقة عند تعديل المنتج.</p><div id="existingVideoList" class="muted"></div><button id="saveProductBtn" onclick="save()">حفظ المنتج</button><hr><h2>إضافة قسم</h2><input id="newcat" placeholder="اسم القسم"><button onclick="addcat()">إضافة</button><div id="catlist"></div></div><div class="box"><h2>المنتجات</h2><div id="plist"></div></div></div>
 <div id="messages" class="box hidden"><h2>رسالة عامة لجميع المستخدمين</h2><label>العنوان<input id="mt"></label><label>نص الرسالة<textarea id="mb"></textarea></label><button onclick="broadcast()">إرسال الرسالة</button><p class="muted">تظهر الرسالة في جرس التنبيهات على نفس المتصفح والجهاز.</p><div id="mlist"></div></div>
 <div id="banks" class="box hidden"><h2>الحسابات البنكية وطرق التحويل</h2><label>شعار البنك<input id="blogo" type="file" accept="image/*"></label><label>اسم البنك<input id="bn" placeholder="مثال: الراجحي أو بنك الكريمي"></label><label>رقم البطاقة (اختياري)<input id="bc" inputmode="numeric" placeholder="رقم البطاقة للتحويل"></label><label>رقم الحساب أو الآيبان<input id="ba" placeholder="رقم الحساب أو IBAN"></label><label>اسم صاحب الحساب<input id="bo" placeholder="الاسم كما يظهر في الحساب"></label><button onclick="bank()">حفظ بيانات البنك</button><div id="blist"></div></div>
-<div id="members" class="box hidden"><h2>المستخدمون المسجلون</h2><div id="ulist"></div><h2>طلبات الشراء</h2><div id="slist"></div></div>
+<div id="members" class="box hidden"><h2>العملاء المسجلون</h2><p class="muted">بيانات العملاء المسجلة في Firebase. لا يتم عرض كلمات المرور حفاظاً على الخصوصية.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="customerSearch" placeholder="ابحث بالاسم أو الجوال أو البريد" oninput="filterCustomers()" style="flex:1;min-width:180px"><button onclick="loadCustomers()">تحديث القائمة</button></div><p id="customerCount" class="muted"></p><div id="ulist">اضغط تحديث القائمة لعرض العملاء.</div><h2>طلبات الشراء</h2><div id="slist"></div></div>
 <div id="delivery" class="box hidden"><h2>إعدادات التوصيل</h2><label>رسوم التوصيل<select id="deliveryMode"><option value="free">مجاني</option><option value="paid">بمبلغ مالي</option></select></label><label>قيمة التوصيل<input id="deliveryFee" type="number" min="0" value="0"></label><label>رقم واتساب المدير اليمني لاستقبال الطلبات<input id="managerWhatsapp" type="tel" inputmode="tel" placeholder="7XXXXXXXX أو 9677XXXXXXXX"></label><button onclick="saveDelivery()">حفظ إعدادات التوصيل ورقم واتساب</button><p class="muted">سيظهر للعميل خيار الاستلام من الموقع أو التوصيل إلى موقعه، وتُضاف الرسوم إلى الإجمالي عند اختيار التوصيل فقط.</p></div>
 <div id="ads" class="box hidden"><h2>إعلانات الصفحة الرئيسية</h2><label>اختر صورة الإعلان من المعرض (450 × 250 بكسل)<input id="adImage" type="file" accept="image/*"></label><p class="muted">اختر صورة من معرض هاتفك. يجب أن يكون مقاسها بالضبط 450 × 250 بكسل، وستظهر في الصفحة الرئيسية بنفس هذا المقاس مع تبديل الإعلانات تلقائياً.</p><button onclick="saveAd()">إضافة الصورة</button><div id="adList"></div></div>
 </section></main><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -70,7 +70,7 @@ async function enter(){
    $('err').textContent=messages[error.code]||('تعذر تسجيل الدخول: '+error.message);
  }
 }
-function tab(id){['products','messages','banks','members','delivery','ads'].forEach(x=>$(x).classList.toggle('hidden',x!==id));draw()}
+function tab(id){['products','messages','banks','members','delivery','ads'].forEach(x=>$(x).classList.toggle('hidden',x!==id));draw();if(id==='members')loadCustomers()}
 async function saveDelivery(){
  let mode=$('deliveryMode').value,fee=Math.max(0,Number($('deliveryFee').value||0));
  let wa=$('managerWhatsapp').value.replace(/[^0-9]/g,'');
@@ -87,7 +87,22 @@ function categories(){return R(K.c,['الكل','ماعز','ضأن','كباش','�
 function refreshCats(){$('cat').innerHTML=categories().filter(x=>x!=='الكل').map(x=>`<option>${x}</option>`).join('');$('catlist').innerHTML=categories().filter(x=>x!=='الكل').map(x=>`<div class="item">${x}<button class="danger" onclick="delcat('${x}')">حذف</button></div>`).join('')}
 function addcat(){let x=$('newcat').value.trim();if(!x)return;W(K.c,[...categories(),x]);$('newcat').value='';refreshCats()}
 function delcat(x){W(K.c,categories().filter(y=>y!==x));refreshCats()}
-async function data(file){if(!file)return '';const endpoint='https://api.cloudinary.com/v1_1/r5tqzieb/auto/upload';const form=new FormData();form.append('file',file);form.append('upload_preset','abu_sultan_upload');form.append('folder','abu_sultan');const res=await fetch(endpoint,{method:'POST',body:form});const result=await res.json();if(!res.ok||!result.secure_url)throw new Error(result.error?.message||'تعذر رفع الملف إلى Cloudinary');return result.secure_url;}
+async function data(file,onProgress){
+ if(!file)return '';
+ const endpoint='https://api.cloudinary.com/v1_1/r5tqzieb/auto/upload';
+ const form=new FormData();form.append('file',file);form.append('upload_preset','abu_sultan_upload');form.append('folder','abu_sultan');
+ return await new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();xhr.open('POST',endpoint);xhr.timeout=240000;
+  xhr.upload.onprogress=e=>{if(e.lengthComputable&&typeof onProgress==='function')onProgress(Math.round(e.loaded/e.total*100));};
+  xhr.onload=()=>{let result={};try{result=JSON.parse(xhr.responseText||'{}')}catch(e){}
+   if(xhr.status>=200&&xhr.status<300&&result.secure_url)resolve(result.secure_url);
+   else reject(new Error(result.error?.message||('فشل رفع الملف (HTTP '+xhr.status+'). تحقق من إعدادات Cloudinary وحجم الملف.')));
+  };
+  xhr.onerror=()=>reject(new Error('انقطع الاتصال أثناء رفع الملف. أعد المحاولة مع بقاء صفحة المدير مفتوحة.'));
+  xhr.ontimeout=()=>reject(new Error('استغرق رفع الملف وقتاً طويلاً. تحقق من الإنترنت وحاول مجدداً.'));
+  xhr.send(form);
+ });
+}
 async function compressVideo(file){
  if(!file||!file.type.startsWith('video/'))return file;
  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream||!HTMLMediaElement.prototype.captureStream)return file;
@@ -116,29 +131,70 @@ async function compressVideo(file){
 }
 function showExistingVideos(){const urls=existingVideos||[];$('existingVideoList').textContent=urls.length?`الفيديوهات المحفوظة حالياً: ${urls.length} فيديو. سيتم الإبقاء عليها وإضافة الفيديوهات الجديدة.`:'لا توجد فيديوهات محفوظة حالياً.';}
 async function save(){
- const files=Array.from($('vid').files||[]);if(files.length>5)return alert('يمكنك اختيار 5 فيديوهات كحد أقصى في كل مرة.');
+ const btn=$('saveProductBtn'),status=$('videoStatus');
+ if(btn?.disabled)return;
+ const files=Array.from($('vid').files||[]);
+ if(files.length>5)return alert('يمكنك اختيار 5 فيديوهات كحد أقصى في كل مرة.');
+ let committed=false;
  try{
-  let a=R(K.p,[]),id=$('pid').value||String(Date.now()),old=a.find(x=>x.id===id);
-  const currentCount=(existingVideos||[]).length||((old&&old.video)?1:0);if(currentCount+files.length>10)return alert('الحد الأقصى 10 فيديوهات للمنتج الواحد. احذف بعض الفيديوهات القديمة أو اختر عدداً أقل.');
-  if(!$('name').value.trim()||!$('price').value)return alert('أدخل الاسم والسعر');
-  $('videoStatus').textContent='جارٍ تجهيز الملفات...';
-  img=await data($('img').files[0])||img||old?.img||'';
-  let videos=[...(existingVideos||[])];if(!videos.length&&old?.video)videos=[old.video];
+  const name=$('name').value.trim(),price=$('price').value;
+  if(!name||price===''||!Number.isFinite(Number(price)))return alert('أدخل اسم المنتج والسعر بشكل صحيح.');
+  let a=R(K.p,[]);if(!Array.isArray(a))a=Object.values(a||{});
+  const id=$('pid').value||('p_'+Date.now()),old=a.find(x=>String(x.id)===String(id));
+  const priorVideos=Array.isArray(existingVideos)?existingVideos.slice():(old?.videos|| (old?.video?[old.video]:[]));
+  if(priorVideos.length+files.length>10)return alert('الحد الأقصى 10 فيديوهات للمنتج الواحد. احذف بعض الفيديوهات القديمة أو اختر عدداً أقل.');
+  if(btn){btn.disabled=true;btn.textContent='جارٍ الحفظ...';}
+  status.textContent='جارٍ تجهيز بيانات المنتج...';
+  const imageFile=$('img').files?.[0];
+  let productImage=img||old?.img||'';
+  if(imageFile){status.textContent='جارٍ رفع صورة المنتج...';productImage=await data(imageFile,p=>status.textContent=`جارٍ رفع صورة المنتج: ${p}%`);}
+  const videos=priorVideos.slice();
   for(let i=0;i<files.length;i++){
-   $('videoStatus').textContent=`جارٍ ضغط ورفع الفيديو ${i+1} من ${files.length}...`;
-   const compressed=await compressVideo(files[i]);
-   const url=await data(compressed);if(url)videos.push(url);
+   const file=files[i];
+   if(!file.type.startsWith('video/'))throw new Error('الملف المحدد ليس فيديو.');
+   status.textContent=`جارٍ رفع الفيديو ${i+1} من ${files.length}: 0%`;
+   const url=await data(file,p=>status.textContent=`جارٍ رفع الفيديو ${i+1} من ${files.length}: ${p}%`);
+   if(!url)throw new Error('لم يرجع خادم الرفع رابط الفيديو.');
+   videos.push(url);
   }
-  if(videos.length>10)return alert('وصل المنتج إلى الحد الأقصى وهو 10 فيديوهات. احذف بعض الفيديوهات القديمة أولاً من إدارة المنتج.');
-  let p={id,name:$('name').value.trim(),cat:$('cat').value,price:+$('price').value,oldPrice:+$('oldPrice').value||0,currency:$('productCurrency').value,desc:$('desc').value,status:$('status').value,img,videos,video:videos[0]||''};
-  const ok=await W(K.p,old?a.map(x=>x.id===id?p:x):[p,...a]);if(ok===false)throw new Error('فشل الحفظ في قاعدة البيانات السحابية. تحقق من قواعد Firebase والاتصال.');
-  ['pid','name','price','oldPrice','desc','img','vid'].forEach(x=>$(x).value='');$('productCurrency').value='SAR';img='';vid='';existingVideos=[];showExistingVideos();$('videoStatus').textContent='سيتم ضغط الفيديو تلقائياً قبل الرفع، مع الاحتفاظ بالفيديوهات السابقة عند تعديل المنتج.';draw();alert(`تم حفظ المنتج بنجاح. عدد الفيديوهات: ${videos.length}`);
- }catch(e){$('videoStatus').textContent='';alert('تعذر حفظ المنتج: '+e.message)}
+  if(videos.length>10)throw new Error('الحد الأقصى 10 فيديوهات للمنتج الواحد.');
+  const product={id,name,cat:$('cat').value,price:Number(price),oldPrice:Number($('oldPrice').value)||0,currency:$('productCurrency').value,desc:$('desc').value,status:$('status').value,img:productImage,videos,video:videos[0]||''};
+  const next=old?a.map(x=>String(x.id)===String(id)?product:x):[product,...a];
+  status.textContent='اكتمل رفع الملفات؛ جارٍ حفظ المنتج في قاعدة البيانات...';
+  const ok=await W(K.p,next);
+  if(ok!==true)throw new Error('لم يؤكد Firebase حفظ المنتج. لم يتم إعلان نجاح العملية. تحقق من اتصال الإنترنت وصلاحيات قاعدة البيانات.');
+  const verify=await managerDb.ref('store/products').once('value');
+  let cloud=verify.val();if(!Array.isArray(cloud)&&cloud&&typeof cloud==='object')cloud=Object.values(cloud);
+  if(!Array.isArray(cloud)||!cloud.some(x=>String(x.id)===String(id)))throw new Error('لم يظهر المنتج في قراءة التحقق من Firebase. أعد المحاولة أو افحص صلاحيات قاعدة البيانات.');
+  localStorage.setItem(K.p,JSON.stringify(cloud));committed=true;
+  ['pid','name','price','oldPrice','desc','img','vid'].forEach(x=>$(x).value='');$('productCurrency').value='SAR';img='';vid='';existingVideos=[];showExistingVideos();draw();
+  status.textContent=`تم حفظ المنتج بنجاح، وتم التحقق من وجوده في Firebase. عدد الفيديوهات: ${videos.length}.`;
+  alert('تم حفظ المنتج بنجاح، وسيظهر في التطبيق بعد تحديث بيانات المتجر.');
+ }catch(e){status.textContent='لم يكتمل الحفظ: '+(e.message||e);alert('تعذر حفظ المنتج: '+(e.message||e));}
+ finally{if(btn){btn.disabled=false;btn.textContent='حفظ المنتج';}}
 }
 function edit(id){let p=R(K.p,[]).find(x=>x.id===id);$('pid').value=p.id;$('name').value=p.name;$('cat').value=p.cat;$('price').value=p.price;$('oldPrice').value=p.oldPrice||'';$('productCurrency').value=p.currency||'SAR';$('desc').value=p.desc;$('status').value=p.status;img=p.img;existingVideos=Array.isArray(p.videos)?p.videos.slice():(p.video?[p.video]:[]);showExistingVideos();$('vid').value='';}
 function del(id){if(confirm('حذف المنتج؟')){W(K.p,R(K.p,[]).filter(x=>x.id!==id));draw()}}
 function broadcast(){let a=R(K.msg,[]);a.push({title:$('mt').value,body:$('mb').value,to:'all',date:new Date().toISOString(),read:false});W(K.msg,a);$('mt').value='';$('mb').value='';draw();alert('تم حفظ الرسالة')}
 async function bank(){let name=$('bn').value.trim(),account=$('ba').value.trim(),owner=$('bo').value.trim();if(!name||(!account&&!$('bc').value.trim())||!owner)return alert('أدخل اسم البنك ورقم البطاقة أو الحساب واسم صاحب الحساب');let logo=await data($('blogo').files[0]);let a=R(K.bank,[]);a.push({id:String(Date.now()),name,logo,card:$('bc').value.trim(),account,owner});W(K.bank,a);['bn','bc','ba','bo','blogo'].forEach(x=>$(x).value='');draw();alert('تم حفظ بيانات البنك') }
 function delBank(id){W(K.bank,R(K.bank,[]).filter(b=>b.id!==id));draw()}
-function draw(){refreshCats();let dc=R(K.delivery,{mode:'free',fee:0});if($('deliveryMode')){$('deliveryMode').value=dc.mode;$('deliveryFee').value=dc.fee||0;$('managerWhatsapp').value=R(K.wa,'')}$('adList').innerHTML=R(K.ads,[]).filter(a=>a.img).map(a=>`<div class="item"><img src="${a.img}" style="width:180px;height:100px;object-fit:cover" alt="معاينة الإعلان"><div><b>صورة إعلان · 450 × 250</b></div><button class="danger" onclick="delAd('${a.id}')">حذف</button></div>`).join('')||'لم تتم إضافة صور إعلانية بعد';$('plist').innerHTML=R(K.p,[]).map(p=>`<div class="item">${p.img?`<img src="${p.img}">`:'🐑'}<div><b>${p.name}</b><div class="muted">${p.cat} · ${p.oldPrice?`قبل الخصم ${p.oldPrice} ← `:''}${p.price} ${p.currency==='YER'?'ر.ي':'ر.س'}</div></div><button class="gold" onclick="edit('${p.id}')">تعديل</button><button class="danger" onclick="del('${p.id}')">حذف</button></div>`).join('');$('mlist').innerHTML=R(K.msg,[]).map(m=>`<div class="item"><div><b>${m.title}</b><p>${m.body}</p></div></div>`).join('');$('blist').innerHTML=R(K.bank,[]).map(b=>`<div class="item">${b.logo?`<img src="${b.logo}" alt="شعار البنك">`:''}<div><b>${b.name}</b><div>البطاقة: ${b.card||'—'}</div><div>الحساب/الآيبان: ${b.account||'—'}</div><div>صاحب الحساب: ${b.owner}</div></div><button class="danger" onclick="delBank('${b.id}')">حذف</button></div>`).join('')||'لا توجد حسابات بنكية مضافة';$('ulist').innerHTML=R(K.u,[]).map(u=>`<div class="item"><div>${u.email} · ${u.name||'لم يكمل البيانات'} · ${u.phone||''}</div></div>`).join('')||'لا يوجد مستخدمون';$('slist').innerHTML=R(K.sales,[]).map(s=>`<div class="item"><b>${s.orderNo||'طلب'}</b> · ${s.buyer||''} · ${s.phone||''}<div>${s.total!==undefined?s.total+' ريال':('سعودي: '+(s.totalSAR||0)+' · يمني: '+(s.totalYER||0))}</div><div>${s.items?.join('، ')||''}</div></div>`).join('')||'لا توجد طلبات'}
+let customerRecords=[];
+const escAdmin=v=>String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+async function loadCustomers(){
+ const list=$('ulist');if(!list)return;list.innerHTML='جارٍ تحميل العملاء من Firebase...';
+ try{
+  const snap=await managerDb.ref('store/users').once('value');
+  const val=snap.val()||{};
+  customerRecords=Object.entries(val).map(([uid,u])=>({uid,...u})).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+  renderCustomers();
+ }catch(e){list.innerHTML='تعذر تحميل العملاء. تحقق من صلاحيات قراءة store/users في قواعد Firebase: '+(e.message||e);console.error(e);}
+}
+function filterCustomers(){renderCustomers();}
+function renderCustomers(){
+ const q=($('customerSearch')?.value||'').trim().toLowerCase();
+ const rows=customerRecords.filter(u=>[u.name,u.phone,u.email,u.uid,u.loginMethod,u.provider].join(' ').toLowerCase().includes(q));
+ if($('customerCount'))$('customerCount').textContent=`عدد العملاء: ${customerRecords.length} · المعروض: ${rows.length}`;
+ $('ulist').innerHTML=rows.map(u=>`<div class="item" style="align-items:flex-start;flex-wrap:wrap">${u.photoURL?`<img src="${escAdmin(u.photoURL)}" alt="صورة العميل" style="width:52px;height:52px;border-radius:50%;object-fit:cover">`:''}<div style="min-width:220px"><b>${escAdmin(u.name||'بدون اسم')}</b><div>الجوال: ${escAdmin(u.phone||'لم يضف رقم الجوال')}</div><div>البريد: ${escAdmin(u.email||'—')}</div><div>طريقة الدخول: ${escAdmin(u.loginMethod||(u.provider==='google'?'Google':'البريد وكلمة المرور'))}</div><div class="muted">تاريخ التسجيل: ${u.createdAt?new Date(u.createdAt).toLocaleString('ar'): 'غير متوفر'}</div><div class="muted">معرّف الحساب: ${escAdmin(u.uid)}</div></div></div>`).join('')||'لا توجد حسابات مطابقة. الحسابات القديمة التي لم تُسجل بعد في Firebase لن تظهر هنا.';
+}
+function draw(){refreshCats();let dc=R(K.delivery,{mode:'free',fee:0});if($('deliveryMode')){$('deliveryMode').value=dc.mode;$('deliveryFee').value=dc.fee||0;$('managerWhatsapp').value=R(K.wa,'')}$('adList').innerHTML=R(K.ads,[]).filter(a=>a.img).map(a=>`<div class="item"><img src="${a.img}" style="width:180px;height:100px;object-fit:cover" alt="معاينة الإعلان"><div><b>صورة إعلان · 450 × 250</b></div><button class="danger" onclick="delAd('${a.id}')">حذف</button></div>`).join('')||'لم تتم إضافة صور إعلانية بعد';$('plist').innerHTML=R(K.p,[]).map(p=>`<div class="item">${p.img?`<img src="${p.img}">`:'🐑'}<div><b>${p.name}</b><div class="muted">${p.cat} · ${p.oldPrice?`قبل الخصم ${p.oldPrice} ← `:''}${p.price} ${p.currency==='YER'?'ر.ي':'ر.س'}</div></div><button class="gold" onclick="edit('${p.id}')">تعديل</button><button class="danger" onclick="del('${p.id}')">حذف</button></div>`).join('');$('mlist').innerHTML=R(K.msg,[]).map(m=>`<div class="item"><div><b>${m.title}</b><p>${m.body}</p></div></div>`).join('');$('blist').innerHTML=R(K.bank,[]).map(b=>`<div class="item">${b.logo?`<img src="${b.logo}" alt="شعار البنك">`:''}<div><b>${b.name}</b><div>البطاقة: ${b.card||'—'}</div><div>الحساب/الآيبان: ${b.account||'—'}</div><div>صاحب الحساب: ${b.owner}</div></div><button class="danger" onclick="delBank('${b.id}')">حذف</button></div>`).join('')||'لا توجد حسابات بنكية مضافة';if($('ulist')&&!customerRecords.length)$('ulist').innerHTML='اضغط تحديث القائمة لعرض العملاء المحفوظين في Firebase.';$('slist').innerHTML=R(K.sales,[]).map(s=>`<div class="item"><b>${s.orderNo||'طلب'}</b> · ${s.buyer||''} · ${s.phone||''}<div>${s.total!==undefined?s.total+' ريال':('سعودي: '+(s.totalSAR||0)+' · يمني: '+(s.totalYER||0))}</div><div>${s.items?.join('، ')||''}</div></div>`).join('')||'لا توجد طلبات'}
 </script></body></html>
