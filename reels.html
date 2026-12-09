@@ -749,3 +749,43 @@ body.reels-open .nav:before,body.reels-open .nav.page-nav:before{background:#f6f
  #reelsViewer .reel-actions{bottom:max(132px,calc(132px + env(safe-area-inset-bottom)))!important;}
 }
 </style>
+
+
+<style id="reels-fullscreen-fit-all-screens">
+/* Make the reel occupy the complete usable screen between the brand header and bottom navigation. */
+html,body.reels-open{width:100%!important;height:100%!important;overflow:hidden!important;background:#fff!important;}
+body.reels-open #reelsViewer{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;background:#fff!important;overflow:hidden!important;}
+body.reels-open #reelsViewer .reels-feed{width:100%!important;height:100%!important;overflow-y:auto!important;background:#fff!important;}
+body.reels-open #reelsViewer .reel{position:relative!important;width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;background:#fff!important;overflow:hidden!important;}
+/* Full-bleed video: starts below the app identity and ends just above the navigation. */
+body.reels-open #reelsViewer .reel video{
+ position:absolute!important;top:calc(env(safe-area-inset-top) + 112px)!important;left:0!important;right:0!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;
+ width:100%!important;height:calc(100dvh - 198px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;
+ object-fit:cover!important;object-position:center center!important;background:#fff!important;
+}
+body.reels-open #reelsViewer .reel:after{display:none!important;}
+body.reels-open #reelsViewer .reel-brand{top:calc(env(safe-area-inset-top) + 8px)!important;z-index:8!important;color:#193a40!important;text-shadow:none!important;}
+body.reels-open #reelsViewer .reel-brand strong{color:#07566a!important;}
+body.reels-open #reelsViewer .reel-title{z-index:9!important;right:14px!important;left:82px!important;bottom:calc(94px + env(safe-area-inset-bottom))!important;max-height:30vh!important;overflow:auto!important;color:#193a40!important;text-shadow:none!important;padding:7px 9px!important;background:rgba(255,255,255,.92)!important;border-radius:12px!important;}
+body.reels-open #reelsViewer .reel-title b{color:#07566a!important;}
+body.reels-open #reelsViewer .reel-title small,body.reels-open #reelsViewer .reel-title .reel-description{color:#344f54!important;text-shadow:none!important;}
+body.reels-open #reelsViewer .reel-actions{z-index:10!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;}
+body.reels-open #reelsViewer .reel-actions button{background:#07566a!important;border-color:#07566a!important;}
+body.reels-open #reelsViewer .reel-actions small{color:#344f54!important;text-shadow:none!important;}
+body.reels-open #reelsViewer .reel-close,body.reels-open #reelsViewer .reel-sound{z-index:12!important;background:#07566a!important;color:#fff!important;border-color:#07566a!important;}
+body.reels-open .nav,body.reels-open .nav.page-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;max-width:none!important;z-index:1200!important;background:#fff!important;border-radius:22px 22px 0 0!important;}
+body.reels-open .nav:before,body.reels-open .nav.page-nav:before{background:#f6f9f8!important;}
+@media(max-height:720px){
+ body.reels-open #reelsViewer .reel video{top:calc(env(safe-area-inset-top) + 96px)!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;height:calc(100dvh - 174px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;}
+ body.reels-open #reelsViewer .reel-title{bottom:calc(86px + env(safe-area-inset-bottom))!important;max-height:24vh!important;}
+ body.reels-open #reelsViewer .reel-actions{bottom:calc(100px + env(safe-area-inset-bottom))!important;}
+}
+@media(min-width:700px){
+ body.reels-open #reelsViewer .reel{max-width:none!important;width:100vw!important;margin:0!important;}
+ body.reels-open #reelsViewer .reel video{top:104px!important;bottom:92px!important;height:calc(100dvh - 196px)!important;width:100vw!important;max-width:none!important;object-fit:contain!important;background:#fff!important;}
+ body.reels-open #reelsViewer .reel-title{bottom:104px!important;max-width:min(65vw,760px)!important;}
+ body.reels-open #reelsViewer .reel-actions{bottom:124px!important;}
+ body.reels-open .nav,body.reels-open .nav.page-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(94vw,700px)!important;max-width:700px!important;}
+}
+</style>
