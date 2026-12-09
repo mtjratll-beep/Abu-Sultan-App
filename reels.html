@@ -1,0 +1,659 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07566a"><link rel="manifest" href="manifest.json"><title>تطبيق أبو سلطان لبيع وشراء الأغنام</title>
+<style>
+:root{--t:#07566a;--g:#d5ad49;--line:#e2e9e6}*{box-sizing:border-box}body{margin:0;background:#f6f9f8;color:#193a40;font:16px Tahoma,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--t);color:white;font-weight:bold}.top{position:sticky;top:0;background:white;z-index:4;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;color:var(--t);font-size:20px;font-weight:900}.brand img{width:45px;height:45px;object-fit:contain}.bell{background:none;color:#bd9130;font-size:29px;position:relative}.badge{position:absolute;top:0;right:0;background:#d22;color:white;border-radius:20px;font-size:11px;padding:2px 5px}.wrap{max-width:850px;margin:auto;padding-bottom:90px}.hero{position:relative;background:#07566a;color:white;text-align:center;padding:25px 15px;border-radius:0 0 18px 18px}.hero-branding{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;width:100%;margin:0 auto 8px;position:relative;left:14px}.hero-branding-logo{width:66px;height:66px;flex:0 0 66px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:15px;padding:5px;box-sizing:border-box;box-shadow:0 2px 7px rgba(0,0,0,.10)}.hero-branding-logo img{width:88%;height:88%;object-fit:contain;object-position:center center;display:block;margin:auto}.hero-branding-text{text-align:right;min-width:0}.hero h1{font-size:30px;margin:0 0 8px;font-weight:900}.hero p{font-size:19px;font-weight:bold;margin:0}.search{width:100%;max-width:600px;padding:14px;border-radius:12px;border:0;margin-top:18px}.section{padding:17px 13px}.head{display:flex;justify-content:space-between;align-items:center}.head h2{color:var(--t);font-size:22px}.chips{display:flex;gap:8px;overflow:auto;padding-bottom:12px}.chip{background:white;color:var(--t);border:1px solid var(--line);white-space:nowrap;border-radius:25px}.chip.active{background:var(--t);color:white}.grid{direction:rtl;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto;justify-items:stretch;align-items:stretch}.card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0;box-shadow:0 4px 16px #173b3d0b;transition:transform .18s ease,box-shadow .18s ease}.card:active{transform:scale(.985)}.photo{height:155px;background:#e8efec;position:relative}.photo img{width:100%;height:100%;object-fit:cover}.photo .ph{display:grid;place-items:center;height:100%;font-size:65px}.heart{position:absolute;top:8px;left:8px;border-radius:50%;background:white;color:#c34;font-size:23px;padding:4px 10px}.info{padding:11px}.info h3{margin:0;color:var(--t)}.price{font-size:19px;color:#a17a20;font-weight:900;margin:7px 0}.muted{font-size:13px;color:#738388;line-height:1.8}.actions{display:flex;gap:7px;margin-top:9px}.actions button{flex:1;font-size:12px;padding:9px}.light{background:#e8f0ee;color:var(--t)}.nav{position:fixed;bottom:0;left:0;right:0;height:73px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:5}.nav button{background:none;color:var(--t);font-size:22px;padding:4px;min-width:54px}.nav small{display:block;font-size:10px}.nav button:nth-child(3){display:flex;flex-direction:column;align-items:center;gap:3px}.nav button:nth-child(3)::first-line{line-height:1}.nav button:nth-child(3){color:var(--t)}.nav button:nth-child(3) .cart-icon{width:38px;height:38px;border-radius:50%;background:#07566a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 3px 8px #07566a44}.nav button:nth-child(3) small{color:var(--t)}.modal{display:none;position:fixed;inset:0;background:#102b31aa;z-index:10;align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}.sheet{background:#f8faf9;width:min(100%,620px);max-height:88vh;overflow:auto;border-radius:22px;padding:20px 17px 28px;box-shadow:0 12px 40px #0b303533;margin:auto}.sheet h2{color:#07566a;font-size:23px;margin:10px 0 18px}.sheet .item,.sheet .bank{background:#fff;border:1px solid #e1eae7;border-radius:13px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #173b3d08}.sheet .field{background:#fff;border:1px solid #e1eae7;border-radius:12px;padding:12px}.sheet .field input,.sheet .field select,.sheet .field textarea{background:#f8fbfa}.close{float:left;background:#e5eeeb;color:var(--t);border-radius:50%;padding:5px 12px}.field{display:grid;gap:6px;margin:12px 0;font-weight:bold;font-size:14px}.field input,.field select,.field textarea{padding:12px;border:1px solid var(--line);border-radius:9px;width:100%}.field textarea{min-height:80px}.detailmedia{height:260px;background:#e5efec;border-radius:12px;overflow:hidden;margin:10px 0}.detailmedia img,.detailmedia video{width:100%;height:100%;object-fit:cover}.gold{background:var(--g);color:#213b3c}.wa{background:#16834c;width:100%;font-size:17px}.bank{padding:12px;border:1px solid var(--line);border-radius:10px;background:white;margin:8px 0}.hidden{display:none!important}.item{padding:12px;border-bottom:1px solid var(--line)}.sheet .close{position:sticky;top:0;float:left;z-index:3;width:38px;height:38px;padding:0;font-size:22px;display:grid;place-items:center}@media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo{height:125px}.info{padding:8px}.info h3{font-size:14px}.actions{gap:5px}.actions button{padding:8px 5px;font-size:11px}}@media(min-width:700px){.wrap{max-width:980px}.section{padding:22px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.photo{height:220px}.nav{max-width:980px;left:50%;transform:translateX(-50%);border-radius:15px 15px 0 0}}
+
+.hero{position:relative}
+.hero-bell{position:absolute;top:12px;left:12px;z-index:2;background:#ffffff20!important;color:#f2d47d!important;border-radius:10px!important;padding:5px 9px!important;font-size:17px!important;line-height:1.1;min-width:40px;min-height:36px}
+.hero-bell .badge{top:-5px;right:-5px}
+.nav button:nth-child(3){background:#07566a;color:#fff;border-radius:13px;padding:5px 13px;min-width:58px}
+.nav button:nth-child(3) small{color:#fff}
+.detailmedia{display:grid;place-items:center}
+.sheet:has(.detailmedia) h2,.sheet:has(.detailmedia) .price,.sheet:has(.detailmedia) p.muted{text-align:center}
+#splash{justify-content:center;gap:0}
+
+#networkNotice{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10001;width:min(92vw,440px);padding:11px 15px;border-radius:14px;background:#07566a;color:#fff;text-align:center;font-weight:800;font-size:14px;line-height:1.6;box-shadow:0 6px 22px #102b3130;display:none}
+#networkNotice.offline{background:#8b3c32}#networkNotice.show{display:block}
+.sheet{text-align:right}.sheet:has(.detailmedia){text-align:center}.sheet .actions{justify-content:center}.sheet .actions button{min-width:105px}
+
+/* Product detail layout */
+.product-detail{max-width:520px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:11px}
+.product-detail .detailmedia{height:clamp(190px,42vh,330px);margin:0;border-radius:18px;background:#e8efed;border:1px solid #dce7e3;box-shadow:0 5px 18px #173b3d12;overflow:hidden}
+.product-detail .detailmedia video,.product-detail .detailmedia img{width:100%;height:100%;object-fit:contain;background:#102b31}
+.detail-box{background:#fff;border:1px solid #e1eae7;border-radius:15px;padding:13px 15px;box-shadow:0 3px 12px #173b3d09;text-align:right}
+.detail-name{margin:0!important;text-align:center;color:var(--t);font-size:23px}
+.detail-price{font-size:22px;color:#a17a20;font-weight:900;text-align:center}
+.detail-label{font-weight:900;color:var(--t);font-size:14px;margin-bottom:5px}
+.detail-description{white-space:pre-wrap;line-height:1.9;color:#52666a;font-size:14px}
+.detail-add{width:100%;border-radius:13px;padding:15px;font-size:17px;box-shadow:0 4px 12px #07566a30}
+.detail-hint{font-size:12px;color:#7b898b;text-align:center;margin:0}
+
+/* Refined bottom navigation: balanced five-column layout with a soft center notch */
+.nav{height:82px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:end;justify-items:center;background:#fff;border:0;border-radius:22px 22px 0 0;box-shadow:0 -5px 24px #183b3d12;z-index:20;isolation:isolate}
+.nav:before{content:"";position:absolute;z-index:-1;left:50%;top:-29px;transform:translateX(-50%);width:88px;height:58px;background:#f6f9f8;border-radius:0 0 44px 44px;box-shadow:0 1px 0 #e2e9e6;clip-path:inset(0 0 0 0 round 0 0 44px 44px)}
+.nav button{width:100%;height:58px;min-width:0;padding:3px 1px;background:transparent!important;color:#657579!important;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:22px;line-height:1;box-shadow:none!important}
+.nav button small{display:block;color:#657579;font-size:10px;font-weight:700;white-space:nowrap;line-height:1.2}
+.nav button .nav-icon{height:25px;display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1}
+.nav button .money-icon{font-size:26px;font-weight:900;transform:none}.nav button .money-icon svg{display:block;width:25px;height:25px}
+.nav button.cart-nav{height:100%;position:relative;top:0;z-index:2;justify-content:center;overflow:hidden}
+.nav button.cart-nav .cart-icon{width:38px;height:38px;border-radius:14px;background:#0c4a4e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:none;border:0}
+.nav button.cart-nav .cart-count{position:absolute;top:-11px;right:calc(50% - 29px);min-width:18px;height:18px;padding:2px 5px;border-radius:20px;background:#d5ad49;color:#193a40;font-size:10px;line-height:14px}
+.nav button:active:not(.cart-nav){transform:translateY(1px)}
+.wrap{padding-bottom:112px}
+@media(min-width:700px){.nav{max-width:700px;left:50%;right:auto;width:min(94vw,700px);transform:translateX(-50%);border-radius:22px 22px 0 0}.nav:before{background:#f6f9f8}}
+/* Center every element in the product details sheet */
+.sheet:has(.product-detail){position:relative;width:min(100%,560px);max-height:90dvh;padding:52px 18px 22px;text-align:center;display:flex;align-items:center;justify-content:center}
+.sheet:has(.product-detail)>.close{position:absolute;top:10px;right:12px;left:auto;float:none}
+.product-detail{width:100%;max-width:470px;margin:0 auto;align-items:center;text-align:center;gap:12px}
+.product-detail>*{width:100%}
+.product-detail .detailmedia{height:clamp(180px,34vh,290px);margin:0 auto}
+.product-detail .detail-name,.product-detail .detail-price,.product-detail .detail-label,.product-detail .detail-description,.product-detail .detail-hint{text-align:center}
+.product-detail .detail-box{width:100%;text-align:center;padding:13px 16px}
+.product-detail .detail-description{line-height:1.85}
+.product-detail .detail-add{width:100%;max-width:360px;margin:2px auto 0}
+@media(max-width:380px){.nav{height:73px}.nav button small{font-size:9px}.nav button.cart-nav .cart-icon{width:42px;height:42px}}
+.ad-strip{width:min(calc(100% - 26px),450px);aspect-ratio:450/250;margin:12px auto 0;position:relative;overflow:hidden;border-radius:13px;background:#fff}
+.ad-slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:adFade var(--ad-cycle) infinite;animation-delay:var(--ad-delay)}
+.ad-slide img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes adFade{0%,4%{opacity:0}8%,25%{opacity:1}30%,100%{opacity:0}}
+.delivery-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.delivery-options label{border:1px solid var(--line);border-radius:11px;padding:12px;background:white}
+
+
+
+/* Final refinement: larger, clearer product video and smoother cart notch */
+.sheet:has(.product-detail){
+  width:min(96vw,680px);
+  max-height:94dvh;
+  padding:54px 20px 24px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.product-detail{width:100%;max-width:600px;gap:14px}
+.product-detail .detailmedia{
+  width:100%;
+  height:clamp(280px,52vh,460px);
+  min-height:260px;
+  margin:0 auto;
+  border-radius:20px;
+  background:#102b31;
+  box-shadow:0 8px 24px #173b3d1c;
+}
+.product-detail .detailmedia video{
+  display:block;width:100%;height:100%;object-fit:contain;
+  background:#102b31;
+}
+.product-detail .detailmedia img{display:block;width:100%;height:100%;object-fit:contain;background:#e8efed}
+.product-detail .detail-box{width:100%;text-align:center;padding:14px 18px}
+.product-detail .detail-description{max-width:100%;text-align:center;overflow-wrap:anywhere}
+.product-detail .detail-add{max-width:420px;margin:4px auto 0}
+/* Deep, centered concave notch beneath the floating cart button */
+.nav{position:fixed;overflow:visible}
+.nav:before{
+  content:"";position:absolute;z-index:-1;left:50%;top:-34px;
+  transform:translateX(-50%);width:104px;height:70px;
+  background:#f6f9f8;border-radius:0 0 54px 54px;
+  box-shadow:0 1px 0 #e2e9e6;pointer-events:none;
+}
+.nav button.cart-nav{top:-20px}
+.nav button.cart-nav .cart-icon{width:62px;height:62px}
+@media(max-width:480px){
+ .sheet:has(.product-detail){width:96vw;max-height:94dvh;padding:52px 13px 18px}
+ .product-detail .detailmedia{height:clamp(270px,48vh,410px);min-height:250px}
+ .product-detail{gap:11px}
+}
+@media(max-height:650px){
+ .sheet:has(.product-detail){max-height:96dvh;padding-top:48px}
+ .product-detail .detailmedia{height:48vh;min-height:190px}
+}
+
+
+/* تصغير الحدبة البيضاء خلف زر السلة فقط مع الإبقاء عليها */
+.nav{height:78px;align-items:center;overflow:visible;padding:5px 0 calc(5px + env(safe-area-inset-bottom));position:fixed;}
+.nav:before{display:block!important;content:""!important;position:absolute;z-index:-1;left:50%;top:-13px;transform:translateX(-50%);width:72px;height:34px;background:#f6f9f8;border-radius:0 0 36px 36px;box-shadow:0 1px 0 #e2e9e6;pointer-events:none;}
+.nav button.cart-nav{position:relative;top:0;transform:none;width:66px;height:66px;min-width:66px;padding:0;margin-top:-3px;border-radius:20px;background:transparent;display:flex;align-items:center;justify-content:center;box-shadow:none;}
+.nav button.cart-nav .cart-icon{width:60px;height:60px;border-radius:19px;font-size:29px;background:#07566a;box-shadow:0 5px 13px #07566a35;}
+.nav button.cart-nav .cart-count{top:0;right:0;}
+/* فيديو المنتج أفقي بنسبة 16:9 */
+.product-detail .detailmedia{width:100%;height:auto;min-height:0;aspect-ratio:16/9;max-height:56vh;margin:0 auto;}
+.product-detail .detailmedia video{width:100%;height:100%;object-fit:contain;}
+#addToast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-15px);z-index:10020;width:max-content;max-width:92vw;padding:12px 18px;border-radius:16px;background:#07566a;color:#fff;font-weight:800;box-shadow:0 8px 24px #102b3140;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;display:flex;align-items:center;gap:9px}
+#addToast.show{opacity:1;transform:translate(-50%,0)}
+#addToast .toast-check{width:25px;height:25px;border-radius:50%;background:#d5ad49;color:#193a40;display:grid;place-items:center;}
+@media(max-width:380px){.nav:before{width:76px;height:44px;top:-17px;border-radius:0 0 38px 38px}.nav button.cart-nav{width:62px;height:62px;min-width:62px}.nav button.cart-nav .cart-icon{width:56px;height:56px}}
+
+
+/* User-requested trim: remove the raised square shoulders above the center cart notch. Keep only a centered, smooth cutout that starts exactly at the navigation bar's top edge. */
+.nav:before{top:0!important;width:104px!important;height:52px!important;border-radius:0 0 52px 52px!important;clip-path:none!important;box-shadow:0 1px 0 #e2e9e6!important;}
+@media(max-width:380px){.nav:before{top:0!important;width:96px!important;height:48px!important;border-radius:0 0 48px 48px!important;}}
+
+
+
+
+/* شريط تنقل موحّد للصفحة الرئيسية وصفحة المنتج والسلة */
+.nav, .nav.page-nav{
+ position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;
+ transform:translateX(-50%)!important;width:min(94vw,700px)!important;max-width:700px!important;
+ height:82px!important;box-sizing:border-box!important;
+ padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;
+ align-items:end!important;justify-items:center!important;background:#fff!important;border:0!important;
+ border-radius:22px 22px 0 0!important;box-shadow:0 -5px 24px #183b3d12!important;
+ z-index:1000!important;isolation:isolate!important;overflow:visible!important;
+}
+.nav button, .nav.page-nav button{
+ width:100%!important;height:58px!important;min-width:0!important;padding:3px 1px!important;
+ margin:0!important;background:transparent!important;color:#657579!important;border:0!important;
+ border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:4px!important;font-size:22px!important;line-height:1!important;
+ box-shadow:none!important;transform:none!important;position:relative!important;
+}
+.nav button small,.nav.page-nav button small{display:block!important;color:#657579!important;font-size:10px!important;font-weight:700!important;white-space:nowrap!important;line-height:1.2!important}
+.nav button .nav-icon{height:25px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:25px!important;line-height:1!important}
+.nav button .money-icon svg{display:block!important;width:25px!important;height:25px!important}
+.nav button.cart-nav,.nav.page-nav button.cart-nav{
+ height:64px!important;align-self:start!important;justify-self:center!important;overflow:visible!important;
+ transform:translateY(-15px)!important;z-index:5!important;position:relative!important;
+}
+.nav button.cart-nav .cart-icon,.nav.page-nav button.cart-nav .cart-icon{
+ width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;
+ border-radius:19px!important;background:#07566a!important;color:#fff!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ font-size:29px!important;line-height:1!important;box-shadow:0 5px 13px #07566a35!important;border:0!important;
+}
+.nav button.cart-nav .cart-count,.nav.page-nav button.cart-nav .cart-count{
+ position:absolute!important;top:-5px!important;right:calc(50% - 34px)!important;
+ min-width:20px!important;height:20px!important;padding:1px 5px!important;box-sizing:border-box!important;
+ border-radius:999px!important;background:#d5ad49!important;color:#193a40!important;
+ border:2px solid #fff!important;font-size:11px!important;font-weight:900!important;line-height:15px!important;
+ display:none;align-items:center;justify-content:center;z-index:8!important;
+}
+.nav button.cart-nav .cart-count.has-items,.nav.page-nav button.cart-nav .cart-count.has-items{display:flex!important}
+@media(max-width:380px){.nav button.cart-nav .cart-icon{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important}}
+
+
+.google-auth-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff!important;color:#263238!important;border:1px solid #d9e0e3!important;border-radius:12px;padding:12px 16px!important;font-weight:700;box-shadow:0 2px 7px #173b3d0d;margin-top:12px;min-height:48px}.google-auth-btn:active{background:#f7f9fa!important}.google-auth-btn svg{width:21px;height:21px;flex:0 0 21px}.google-auth-note{font-size:12px;color:#78878a;text-align:center;margin:7px 0 0}
+.site-footer{text-align:center;padding:14px 10px 118px;color:#607174;font-size:11px;line-height:1.8}.site-footer .rights{font-weight:700;color:#07566a}.site-footer a{color:#07566a;text-decoration:none;font-weight:700}
+.chips{display:flex;flex-wrap:nowrap;flex-direction:row;gap:6px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;scroll-snap-type:x proximity;direction:rtl;cursor:grab}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 64px;width:64px;height:42px;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;border-radius:8px!important;padding:4px 5px;scroll-snap-align:start;font-size:13px;font-weight:700;line-height:1.15}
+.chips:active{cursor:grabbing}
+
+/* Small install prompt under the brand */
+#installPrompt{position:relative;z-index:30;display:none;max-width:850px;margin:7px auto 0;padding:7px 10px;background:#fff;border:1px solid #e2e9e6;border-radius:12px;box-shadow:0 3px 12px #173b3d10;align-items:center;gap:8px;color:#193a40;font-size:12px;line-height:1.4}
+#installPrompt.show{display:flex}
+#installPrompt img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:#f4f8f6;flex:0 0 34px}
+#installPrompt .install-copy{flex:1;min-width:0}
+#installPrompt strong{display:block;color:#07566a;font-size:12px}
+#installPrompt .install-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+#installPrompt button{font-size:11px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+#installPrompt .skip{background:#eef3f1;color:#52666a}
+@media(max-width:360px){#installPrompt{padding:6px;gap:6px}#installPrompt img{width:29px;height:29px;flex-basis:29px}#installPrompt button{font-size:10px;padding:6px 7px}}
+.photo video.product-preview-video{width:100%;height:100%;object-fit:contain;display:block;background:#102b31}.photo img{object-fit:contain}.detailmedia video{width:100%;height:100%;object-fit:contain;background:#102b31}.ad-card img{max-width:100%;width:100%;height:clamp(110px,24vw,190px);object-fit:contain}.ad-card{width:min(86vw,560px);min-height:130px;flex-direction:column;align-items:stretch;justify-content:center}.ad-card span{white-space:normal;text-align:center}
+/* ترتيب الشعار مثل التصميم الأول: الشعار يمين والعنوان إلى يساره */
+.hero-branding{position:static!important;left:auto!important;transform:none!important;display:flex!important;flex-direction:row!important;direction:rtl!important;justify-content:center!important;align-items:center!important;gap:14px!important;width:100%!important;margin:0 auto 8px!important;text-align:right!important}
+.hero-branding-logo{width:82px!important;height:82px!important;flex:0 0 82px!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.hero-branding-logo img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;display:block!important;margin:0!important}
+.hero-branding-text{width:auto!important;flex:0 1 auto!important;text-align:right!important;min-width:0!important}
+.hero-branding-text h1{margin:0 0 7px!important;text-align:right!important}
+.hero-branding-text p{text-align:right!important;margin:0!important}
+.product-detail .detailmedia:has(video){height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+.product-detail .detailmedia video{display:block!important;width:100%!important;height:auto!important;max-height:68vh!important;object-fit:contain!important}
+
+
+/* شعار أبو سلطان مدمج داخل ملف HTML نفسه ويظل ظاهراً دائماً */
+.hero-branding{display:flex!important;flex-direction:row!important;direction:rtl!important;align-items:center!important;justify-content:center!important;gap:14px!important;width:100%!important;position:relative!important;left:0!important;right:auto!important;margin:0 auto 8px!important;visibility:visible!important;opacity:1!important}
+.hero-branding-logo{display:flex!important;visibility:visible!important;opacity:1!important;flex:0 0 82px!important;width:82px!important;height:82px!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.hero-branding-logo img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;max-width:82px!important;max-height:82px!important;object-fit:contain!important;object-position:center!important;margin:0!important}
+.hero-branding-text{display:block!important;visibility:visible!important;opacity:1!important;flex:0 1 auto!important;min-width:0!important;text-align:right!important}
+.hero-branding-text h1,.hero-branding-text p{text-align:right!important}
+
+
+/* ضبط الشعار والاسم: مربع أبيض واضح وتحريك المجموعة قليلاً إلى اليمين */
+.hero-branding{
+  position:relative!important;
+  left:12px!important;
+  right:auto!important;
+  transform:none!important;
+  display:flex!important;
+  flex-direction:row!important;
+  direction:rtl!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:14px!important;
+  width:100%!important;
+  margin:0 auto 8px!important;
+}
+.hero-branding-logo{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:0 0 82px!important;
+  width:82px!important;
+  height:82px!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#fff!important;
+  border:1px solid rgba(0,0,0,.06)!important;
+  border-radius:16px!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
+  padding:8px!important;
+  margin:0!important;
+}
+.hero-branding-logo img{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0!important;
+}
+.hero-branding-text{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  text-align:right!important;
+}
+.hero-branding-text h1,.hero-branding-text p{text-align:right!important}
+@media(max-width:380px){
+  .hero-branding{left:7px!important;gap:10px!important}
+  .hero-branding-logo{width:72px!important;height:72px!important;flex-basis:72px!important}
+}
+
+
+/* مساحة الفيديو الرئيسي: فيديو تلقائي فقط، دون عرض صور المنتجات */
+#adStrip:empty{display:none!important}
+.ad-strip:has(.home-feature-video){
+  display:block!important;
+  width:min(calc(100% - 26px),450px)!important;
+  aspect-ratio:450/250!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:12px auto 0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  position:relative!important;
+  background:#fff!important;
+  border:1px solid var(--line,#e2e9e6)!important;
+  border-radius:16px!important;
+}
+.home-video-wrap{width:100%;height:100%;background:#000}
+.home-feature-video{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  background:#000!important;
+}
+
+
+/* إعلانات صور ثابتة الأبعاد 450×250 في الصفحة الرئيسية */
+#adStrip:empty{display:none!important}
+.ad-strip:has(.ad-slide){display:block!important;position:relative!important;width:min(calc(100% - 26px),450px)!important;aspect-ratio:450/250!important;height:auto!important;min-height:0!important;margin:12px auto 0!important;padding:0!important;overflow:hidden!important;border-radius:16px!important;background:#fff!important}
+.ad-slide{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.ad-slide img{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important}
+
+
+/* رسائل تنبيه صغيرة وهادئة */
+#abuToast{position:fixed;z-index:99999;left:50%;bottom:92px;transform:translate(-50%,14px);width:min(92vw,360px);padding:11px 14px;border-radius:12px;background:#153f46;color:#fff;box-shadow:0 8px 24px #0002;font-size:14px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:.2s}
+#abuToast.show{opacity:1;transform:translate(-50%,0)}
+
+</style>
+
+<style>
+/* Full-screen vertical reels */
+body.reels-open{overflow:hidden}
+#reelsViewer{position:fixed;inset:0;z-index:1000;background:#000;color:#fff;direction:rtl;display:none;height:100dvh;width:100vw;overflow:hidden}
+#reelsViewer.active{display:block}
+#reelsViewer .reels-feed{height:100%;width:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none}
+#reelsViewer .reels-feed::-webkit-scrollbar{display:none}
+#reelsViewer .reel{height:100%;width:100%;position:relative;scroll-snap-align:start;scroll-snap-stop:always;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#reelsViewer .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#reelsViewer .reel:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#0009);pointer-events:none}
+#reelsViewer .reel-brand{position:absolute;top:calc(env(safe-area-inset-top) + 15px);right:14px;z-index:3;display:flex;align-items:center;gap:9px;text-shadow:0 1px 5px #000}
+#reelsViewer .reel-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+#reelsViewer .reel-brand strong{font-size:16px}
+#reelsViewer .reel-title{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 30px);right:15px;left:85px;z-index:3;text-shadow:0 1px 5px #000}
+#reelsViewer .reel-title b{display:block;font-size:17px;margin-bottom:5px}
+#reelsViewer .reel-title small{font-size:13px}
+#reelsViewer .reel-actions{position:absolute;z-index:4;left:12px;bottom:calc(env(safe-area-inset-bottom) + 35px);display:flex;flex-direction:column;gap:17px;align-items:center}
+#reelsViewer .reel-actions button{background:#1119;color:#fff;border:1px solid #ffffff55;border-radius:50%;width:47px;height:47px;padding:0;font-size:23px;display:grid;place-items:center;backdrop-filter:blur(5px)}
+#reelsViewer .reel-actions small{font-size:10px;display:block;margin-top:-14px;text-shadow:0 1px 4px #000}
+#reelsViewer .reel-close,#reelsViewer .reel-sound{position:absolute;z-index:6;top:calc(env(safe-area-inset-top) + 12px);border:1px solid #ffffff55;background:#1119;color:#fff;border-radius:50%;width:42px;height:42px;padding:0;font-size:22px}
+#reelsViewer .reel-close{left:12px}#reelsViewer .reel-sound{left:62px}
+#reelsViewer .reels-empty{height:100%;display:grid;place-items:center;text-align:center;padding:30px;color:#fff}
+@media(min-width:700px){#reelsViewer .reel video{object-fit:contain}#reelsViewer .reel{max-width:620px;margin:auto}}
+</style>
+
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+#reelsViewer{bottom:0!important;height:100dvh!important}
+#reelsViewer .reel video{object-fit:contain!important}
+body.reels-open .nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;max-width:none!important;height:78px!important;z-index:1200!important;background:rgba(8,18,20,.94)!important;border-radius:0!important;box-shadow:0 -4px 20px #0005!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important}
+body.reels-open .nav:before{display:none!important}
+body.reels-open .nav button,body.reels-open .nav button small{color:#fff!important}
+body.reels-open .nav button .cart-icon{background:#fff!important;color:#07566a!important}
+body.reels-open .nav button.cart-nav{transform:none!important;align-self:center!important;height:58px!important}
+body.reels-open .nav button.cart-nav .cart-icon{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;border-radius:14px!important;font-size:21px!important}
+body.reels-open .reel-title{bottom:calc(90px + env(safe-area-inset-bottom))!important}
+body.reels-open .reel-actions{bottom:calc(95px + env(safe-area-inset-bottom))!important}
+@media(min-width:700px){body.reels-open .nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(94vw,700px)!important;border-radius:18px 18px 0 0!important}}
+</style>
+<style id="homepage-navigation-exact">
+/* Copied from the homepage navigation styles so the reels bar matches it exactly. */
+.nav{position:fixed;bottom:0;left:0;right:0;height:73px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:5}
+.nav button{background:none;color:var(--t);font-size:22px;padding:4px;min-width:54px}
+.nav small{display:block;font-size:10px}
+.nav button:nth-child(3){display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button:nth-child(3)::first-line{line-height:1}
+.nav button:nth-child(3){color:var(--t)}
+.nav button:nth-child(3) .cart-icon{width:38px;height:38px;border-radius:50%;background:#07566a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 3px 8px #07566a44}
+.nav button:nth-child(3) small{color:var(--t)}
+.nav{max-width:980px;left:50%;transform:translateX(-50%);border-radius:15px 15px 0 0}
+.nav button:nth-child(3){background:#07566a;color:#fff;border-radius:13px;padding:5px 13px;min-width:58px}
+.nav button:nth-child(3) small{color:#fff}
+/* Refined bottom navigation: balanced five-column layout with a soft center notch */
+.nav{height:82px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:end;justify-items:center;background:#fff;border:0;border-radius:22px 22px 0 0;box-shadow:0 -5px 24px #183b3d12;z-index:20;isolation:isolate}
+.nav:before{content:"";position:absolute;z-index:-1;left:50%;top:-29px;transform:translateX(-50%);width:88px;height:58px;background:#f6f9f8;border-radius:0 0 44px 44px;box-shadow:0 1px 0 #e2e9e6;clip-path:inset(0 0 0 0 round 0 0 44px 44px)}
+.nav button{width:100%;height:58px;min-width:0;padding:3px 1px;background:transparent!important;color:#657579!important;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:22px;line-height:1;box-shadow:none!important}
+.nav button small{display:block;color:#657579;font-size:10px;font-weight:700;white-space:nowrap;line-height:1.2}
+.nav button .nav-icon{height:25px;display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1}
+.nav button .money-icon{font-size:26px;font-weight:900;transform:none}
+.nav button .money-icon svg{display:block;width:25px;height:25px}
+.nav button.cart-nav{height:100%;position:relative;top:0;z-index:2;justify-content:center;overflow:hidden}
+.nav button.cart-nav .cart-icon{width:38px;height:38px;border-radius:14px;background:#0c4a4e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:none;border:0}
+.nav button.cart-nav .cart-count{position:absolute;top:-11px;right:calc(50% - 29px);min-width:18px;height:18px;padding:2px 5px;border-radius:20px;background:#d5ad49;color:#193a40;font-size:10px;line-height:14px}
+.nav button:active:not(.cart-nav){transform:translateY(1px)}
+.nav{max-width:700px;left:50%;right:auto;width:min(94vw,700px);transform:translateX(-50%);border-radius:22px 22px 0 0}
+.nav:before{background:#f6f9f8}
+.nav{height:73px}
+.nav button small{font-size:9px}
+.nav button.cart-nav .cart-icon{width:42px;height:42px}
+/* Deep, centered concave notch beneath the floating cart button */
+.nav{position:fixed;overflow:visible}
+.nav:before{
+  content:"";position:absolute;z-index:-1;left:50%;top:-34px;
+  transform:translateX(-50%);width:104px;height:70px;
+  background:#f6f9f8;border-radius:0 0 54px 54px;
+  box-shadow:0 1px 0 #e2e9e6;pointer-events:none;
+}
+.nav button.cart-nav{top:-20px}
+.nav button.cart-nav .cart-icon{width:62px;height:62px}
+/* تصغير الحدبة البيضاء خلف زر السلة فقط مع الإبقاء عليها */
+.nav{height:78px;align-items:center;overflow:visible;padding:5px 0 calc(5px + env(safe-area-inset-bottom));position:fixed;}
+.nav:before{display:block!important;content:""!important;position:absolute;z-index:-1;left:50%;top:-13px;transform:translateX(-50%);width:72px;height:34px;background:#f6f9f8;border-radius:0 0 36px 36px;box-shadow:0 1px 0 #e2e9e6;pointer-events:none;}
+.nav button.cart-nav{position:relative;top:0;transform:none;width:66px;height:66px;min-width:66px;padding:0;margin-top:-3px;border-radius:20px;background:transparent;display:flex;align-items:center;justify-content:center;box-shadow:none;}
+.nav button.cart-nav .cart-icon{width:60px;height:60px;border-radius:19px;font-size:29px;background:#07566a;box-shadow:0 5px 13px #07566a35;}
+.nav button.cart-nav .cart-count{top:0;right:0;}
+.nav:before{width:76px;height:44px;top:-17px;border-radius:0 0 38px 38px}
+.nav button.cart-nav{width:62px;height:62px;min-width:62px}
+.nav button.cart-nav .cart-icon{width:56px;height:56px}
+/* User-requested trim: remove the raised square shoulders above the center cart notch. Keep only a centered, smooth cutout that starts exactly at the navigation bar's top edge. */
+.nav:before{top:0!important;width:104px!important;height:52px!important;border-radius:0 0 52px 52px!important;clip-path:none!important;box-shadow:0 1px 0 #e2e9e6!important;}
+.nav:before{top:0!important;width:96px!important;height:48px!important;border-radius:0 0 48px 48px!important;}
+/* شريط تنقل موحّد للصفحة الرئيسية وصفحة المنتج والسلة */
+.nav, .nav.page-nav{
+ position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;
+ transform:translateX(-50%)!important;width:min(94vw,700px)!important;max-width:700px!important;
+ height:82px!important;box-sizing:border-box!important;
+ padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;
+ align-items:end!important;justify-items:center!important;background:#fff!important;border:0!important;
+ border-radius:22px 22px 0 0!important;box-shadow:0 -5px 24px #183b3d12!important;
+ z-index:1000!important;isolation:isolate!important;overflow:visible!important;
+}
+.nav button, .nav.page-nav button{
+ width:100%!important;height:58px!important;min-width:0!important;padding:3px 1px!important;
+ margin:0!important;background:transparent!important;color:#657579!important;border:0!important;
+ border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:4px!important;font-size:22px!important;line-height:1!important;
+ box-shadow:none!important;transform:none!important;position:relative!important;
+}
+.nav button small,.nav.page-nav button small{display:block!important;color:#657579!important;font-size:10px!important;font-weight:700!important;white-space:nowrap!important;line-height:1.2!important}
+.nav button .nav-icon{height:25px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:25px!important;line-height:1!important}
+.nav button .money-icon svg{display:block!important;width:25px!important;height:25px!important}
+.nav button.cart-nav,.nav.page-nav button.cart-nav{
+ height:64px!important;align-self:start!important;justify-self:center!important;overflow:visible!important;
+ transform:translateY(-15px)!important;z-index:5!important;position:relative!important;
+}
+.nav button.cart-nav .cart-icon,.nav.page-nav button.cart-nav .cart-icon{
+ width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;
+ border-radius:19px!important;background:#07566a!important;color:#fff!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ font-size:29px!important;line-height:1!important;box-shadow:0 5px 13px #07566a35!important;border:0!important;
+}
+.nav button.cart-nav .cart-count,.nav.page-nav button.cart-nav .cart-count{
+ position:absolute!important;top:-5px!important;right:calc(50% - 34px)!important;
+ min-width:20px!important;height:20px!important;padding:1px 5px!important;box-sizing:border-box!important;
+ border-radius:999px!important;background:#d5ad49!important;color:#193a40!important;
+ border:2px solid #fff!important;font-size:11px!important;font-weight:900!important;line-height:15px!important;
+ display:none;align-items:center;justify-content:center;z-index:8!important;
+}
+.nav button.cart-nav .cart-count.has-items,.nav.page-nav button.cart-nav .cart-count.has-items{display:flex!important}
+.nav button.cart-nav .cart-icon{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important}
+/* Refined bottom navigation: balanced five-column layout with a soft center notch */
+.nav{height:82px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:end;justify-items:center;background:#fff;border:0;border-radius:22px 22px 0 0;box-shadow:0 -5px 24px #183b3d12;z-index:20;isolation:isolate}
+.nav:before{content:"";position:absolute;z-index:-1;left:50%;top:-35px;transform:translateX(-50%);width:94px;height:72px;background:#f6f9f8;border-radius:0 0 48px 48px;box-shadow:0 1px 0 #e2e9e6}
+.nav button{width:100%;height:58px;min-width:0;padding:3px 1px;background:transparent!important;color:#657579!important;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:22px;line-height:1;box-shadow:none!important}
+.nav button small{display:block;color:#657579;font-size:10px;font-weight:700;white-space:nowrap;line-height:1.2}
+.nav button .nav-icon{height:25px;display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1}
+.nav button .money-icon{font-size:26px;font-weight:900;transform:none}
+.nav button .money-icon svg{display:block;width:25px;height:25px}
+.nav button.cart-nav{height:100%;position:relative;top:0;z-index:2;justify-content:center;overflow:hidden}
+.nav button.cart-nav .cart-icon{width:38px;height:38px;border-radius:14px;background:#0c4a4e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:none;border:0}
+.nav button.cart-nav .cart-count{position:absolute;top:-11px;right:calc(50% - 29px);min-width:18px;height:18px;padding:2px 5px;border-radius:20px;background:#d5ad49;color:#193a40;font-size:10px;line-height:14px}
+.nav button:active:not(.cart-nav){transform:translateY(1px)}
+.nav{max-width:700px;left:50%;right:auto;width:min(94vw,700px);transform:translateX(-50%);border-radius:22px 22px 0 0}
+.nav:before{background:#f6f9f8}
+.nav{height:73px}
+.nav button small{font-size:9px}
+.nav button.cart-nav .cart-icon{width:42px;height:42px}
+</style>
+
+<style id="reels-home-navigation-match">
+/* Make the reels navigation visually match the homepage navigation exactly. */
+body.reels-open .nav,
+body.reels-open .nav.page-nav{
+ position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;
+ transform:translateX(-50%)!important;width:min(94vw,700px)!important;max-width:700px!important;
+ height:82px!important;box-sizing:border-box!important;
+ padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ gap:0!important;align-items:end!important;justify-items:center!important;
+ background:#fff!important;border:0!important;border-radius:22px 22px 0 0!important;
+ box-shadow:0 -5px 24px #183b3d12!important;z-index:1200!important;isolation:isolate!important;
+ overflow:visible!important;
+}
+body.reels-open .nav:before,
+body.reels-open .nav.page-nav:before{
+ display:block!important;content:""!important;position:absolute!important;z-index:-1!important;
+ left:50%!important;top:0!important;transform:translateX(-50%)!important;
+ width:96px!important;height:48px!important;background:#f6f9f8!important;
+ border-radius:0 0 48px 48px!important;box-shadow:0 1px 0 #e2e9e6!important;
+}
+body.reels-open .nav button,
+body.reels-open .nav.page-nav button{
+ width:100%!important;height:58px!important;min-width:0!important;margin:0!important;
+ padding:3px 1px!important;background:transparent!important;color:#657579!important;
+ border:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:4px!important;
+ font-size:22px!important;line-height:1!important;box-shadow:none!important;transform:none!important;
+}
+body.reels-open .nav button small,
+body.reels-open .nav.page-nav button small{
+ display:block!important;color:#657579!important;font-size:10px!important;font-weight:700!important;
+ white-space:nowrap!important;line-height:1.2!important;opacity:1!important;
+}
+body.reels-open .nav button .nav-icon,
+body.reels-open .nav.page-nav button .nav-icon{
+ height:25px!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;color:#657579!important;font-size:25px!important;line-height:1!important;
+}
+body.reels-open .nav button.cart-nav,
+body.reels-open .nav.page-nav button.cart-nav{
+ height:64px!important;align-self:start!important;justify-self:center!important;
+ transform:translateY(-15px)!important;z-index:5!important;position:relative!important;overflow:visible!important;
+}
+body.reels-open .nav button.cart-nav .cart-icon,
+body.reels-open .nav.page-nav button.cart-nav .cart-icon{
+ width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;
+ border-radius:19px!important;background:#07566a!important;color:#fff!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ font-size:29px!important;line-height:1!important;box-shadow:0 5px 13px #07566a35!important;border:0!important;
+}
+body.reels-open .nav button.cart-nav .cart-count,
+body.reels-open .nav.page-nav button.cart-nav .cart-count{
+ position:absolute!important;top:-5px!important;right:calc(50% - 34px)!important;
+ min-width:20px!important;height:20px!important;padding:1px 5px!important;box-sizing:border-box!important;
+ border-radius:999px!important;background:#d5ad49!important;color:#193a40!important;
+ border:2px solid #fff!important;font-size:11px!important;font-weight:900!important;line-height:15px!important;
+}
+body.reels-open .reel-title{bottom:calc(90px + env(safe-area-inset-bottom))!important}
+body.reels-open .reel-actions{bottom:calc(95px + env(safe-area-inset-bottom))!important}
+@media(max-width:380px){
+ body.reels-open .nav,body.reels-open .nav.page-nav{height:73px!important}
+ body.reels-open .nav button small,body.reels-open .nav.page-nav button small{font-size:9px!important}
+ body.reels-open .nav button.cart-nav .cart-icon,
+ body.reels-open .nav.page-nav button.cart-nav .cart-icon{width:60px!important;height:60px!important}
+}
+@media(min-width:700px){
+ body.reels-open .nav,body.reels-open .nav.page-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(94vw,700px)!important;border-radius:22px 22px 0 0!important}
+}
+</style>
+
+</head><body class="reels-open">
+<div id="reelsViewer" class="active" aria-label="فيديوهات تطبيق أبو سلطان"></div>
+<nav class="nav page-nav" aria-label="التنقل الرئيسي">
+ <button onclick="location.href='index.html'" aria-label="الصفحة الرئيسية"><span class="nav-icon">⌂</span><small>الرئيسية</small></button>
+ <button onclick="location.href='reels.html'" aria-label="فيديوهات"><span class="nav-icon">▣</span><small>فيديوهات</small></button>
+ <button class="cart-nav" onclick="location.href='cart.html'" aria-label="السلة"><span class="cart-icon">🛒</span><small>السلة</small><b id="cc" class="cart-count"></b></button>
+ <button onclick="location.href='sell.html'" aria-label="بيع الأغنام"><span class="nav-icon">♧</span><small>بيع الأغنام</small></button>
+ <button onclick="location.href='index.html#account'" aria-label="حسابي"><span class="nav-icon">♙</span><small>حسابي</small></button>
+</nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script src="firebase-cloud.js"></script>
+<script>
+const K={p:'as_products_v2',c:'as_categories_v2',u:'as_users_v2',me:'as_user_v2',cart:'as_cart_v2',fav:'as_fav_v2',msg:'as_messages_v2',bank:'as_banks_v2',sales:'as_sales_v2',ads:'as_ads_v1',delivery:'as_delivery_v1'};
+const R=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},W=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+if(!localStorage.getItem(K.p))W(K.p,[]);
+if(!localStorage.getItem(K.c))W(K.c,['الكل','ماعز','ضأن','كباش','نعاج']);
+// Remove only the built-in demo products; preserve real products and all existing orders/invoices.
+try{
+ const demoIds=new Set(['1','2','3']);
+ const demoNames=new Set(['كبش بلدي','ماعز بلدي','نعجة']);
+ const saved=R(K.p,[]);
+ const cleaned=Array.isArray(saved)?saved.filter(p=>!(demoIds.has(String(p.id))&&demoNames.has(String(p.name)))):[];
+ if(JSON.stringify(cleaned)!==JSON.stringify(saved))W(K.p,cleaned);
+ const cart=JSON.parse(localStorage.getItem('as_cart_v2')||'[]');
+ if(Array.isArray(cart))W('as_cart_v2',cart.filter(x=>!demoIds.has(String(x.id||x.productId))));
+}catch(e){}
+
+
+const money=(n,c='SAR')=>Number(n||0).toLocaleString('ar-SA')+(c==='YER'?' ر.ي':' ر.س');
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function videoDeliveryUrl(url){return /^https:\/\/res\.cloudinary\.com\//.test(url)&&url.includes('/video/upload/')?url.replace('/video/upload/','/video/upload/q_auto:good,vc_h264,f_mp4/'):url;}
+let reelObserver=null,reelMuted=true;
+const reelLikeCache={};let reelLikeListeners={};let reelAuthReady=false,reelUid=null;
+function reelLikeRef(id){return window.abuSultanDb.ref('store/reelLikes/'+encodeURIComponent(String(id)));}
+function startCloudReelLikes(){
+ if(!window.firebase||!window.abuSultanDb||!firebase.auth)return;
+ firebase.auth().onAuthStateChanged(async user=>{
+  if(!user){try{await firebase.auth().signInAnonymously();}catch(e){console.error('تعذر تسجيل الدخول المجهول للإعجابات',e);showLikeCloudError();}return;}
+  reelUid=user.uid;reelAuthReady=true;getReels().forEach(r=>watchReelLikes(r.id));
+ });
+}
+function watchReelLikes(id){
+ if(!window.abuSultanDb||reelLikeListeners[id])return;
+ const ref=reelLikeRef(id),handler=snap=>{
+  const data=snap.val()||{},users=Object.keys(data).filter(k=>data[k]===true);
+  reelLikeCache[id]={count:users.length,liked:!!(reelUid&&data[reelUid]===true)};updateReelLikeUI(id);
+ };
+ ref.on('value',handler,err=>{console.error('تعذر قراءة إعجابات الريلز',err);showLikeCloudError();});
+ reelLikeListeners[id]={ref,handler};
+}
+function updateReelLikeUI(id){
+ const node=[...document.querySelectorAll('#reelsViewer .reel')].find(x=>x.dataset.reel===id);if(!node)return;
+ const state=reelLikeCache[id]||{count:0,liked:false},btn=node.querySelector('.reel-like-button'),label=node.querySelector('.reel-like-count');
+ if(btn){btn.textContent=state.liked?'❤️':'🤍';btn.disabled=!reelAuthReady;btn.setAttribute('aria-pressed',String(state.liked));}
+ if(label)label.textContent=state.count+' إعجاب';
+}
+function showLikeCloudError(){const hint=document.getElementById('reelCloudHint');if(hint)hint.textContent='تعذر الاتصال بسحابة الإعجابات. تحقق من اتصال الإنترنت وإعدادات Firebase.';}
+
+function getReels(){
+ const out=[];
+ R(K.p,[]).forEach(p=>{
+  const urls=[...new Set([...(Array.isArray(p.videos)?p.videos:[]),...(p.video?[p.video]:[])].filter(Boolean))];
+  urls.forEach((url,i)=>out.push({id:String(p.id)+'_'+i,productId:p.id,url,name:p.name||'فيديو من المتجر',cat:p.cat||'',price:p.price||''}));
+ });
+ return out;
+}
+function openReels(startId){
+ const root=document.getElementById('reelsViewer');if(!root)return;
+ const reels=getReels();document.body.classList.add('reels-open');root.classList.add('active');
+ if(!reels.length){root.innerHTML='<button class="reel-close" onclick="closeReels()">×</button><div class="reels-empty"><div><div style="font-size:52px">🎬</div><h2>لا توجد فيديوهات حالياً</h2><p>ستظهر هنا تلقائياً فيديوهات الأصناف في تطبيق أبو سلطان.</p></div></div>';return;}
+ root.innerHTML=`<button class="reel-close" onclick="closeReels()" aria-label="إغلاق">×</button><button class="reel-sound" onclick="toggleReelSound()" aria-label="الصوت">🔇</button><div id="reelCloudHint" style="position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 60px);right:12px;color:#fff;font-size:11px;text-shadow:0 1px 4px #000"></div><div class="reels-feed id="reelsFeed">${reels.map((r,i)=>reelMarkup(r,i)).join('')}</div>`;
+ const feed=document.getElementById('reelsFeed');
+ if(startId){const idx=reels.findIndex(r=>r.productId===startId);if(idx>0)feed.children[idx].scrollIntoView();}
+ setupReelPlayback();
+ reels.forEach(r=>watchReelLikes(r.id));
+}
+function reelMarkup(r,i){
+ const likes=reelLikeCache[r.id]||{count:0,liked:false};
+ return `<section class="reel" data-reel="${esc(r.id)}"><video src="${videoDeliveryUrl(r.url)}" playsinline webkit-playsinline loop muted autoplay preload="${i===0?'auto':'metadata'}"></video><div class="reel-brand"><img src="logo-mark.png" alt="شعار أبو سلطان"><strong>تطبيق أبو سلطان<br><small>بيع وشراء الأغنام</small></strong></div><div class="reel-title"><b>${esc(r.name)}</b><small>${esc(r.cat)}${r.price?' · '+money(r.price):''}</small></div><div class="reel-actions"><button class="reel-like-button" onclick="toggleReelLike('${esc(r.id)}')" aria-label="إعجاب" aria-pressed="${likes.liked}">${likes.liked?'❤️':'🤍'}</button><small class="reel-like-count">${likes.count} إعجاب</small><button onclick="shareReel('${esc(r.id)}')" aria-label="مشاركة">↗</button><small>مشاركة</small><button onclick="downloadReel('${esc(r.id)}')" aria-label="تحميل الفيديو">⬇</button><small>تحميل</small></div></section>`;
+}
+function setupReelPlayback(){
+ const root=document.getElementById('reelsViewer');if(!root)return;
+ const videos=[...root.querySelectorAll('.reel video')];
+ if(reelObserver)reelObserver.disconnect();
+ reelObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>.65){v.muted=reelMuted;v.play().catch(()=>{});}else v.pause();
+ }),{root:document.getElementById('reelsFeed'),threshold:[.2,.65,.9]});
+ videos.forEach(v=>reelObserver.observe(v));
+}
+function closeReels(){location.href='index.html';}
+function toggleReelSound(){reelMuted=!reelMuted;const b=document.querySelector('#reelsViewer .reel-sound');if(b)b.textContent=reelMuted?'🔇':'🔊';document.querySelectorAll('#reelsViewer .reel video').forEach(v=>{v.muted=reelMuted;if(!reelMuted)v.play().catch(()=>{});});}
+async function toggleReelLike(id){
+ if(!reelAuthReady||!reelUid||!window.abuSultanDb){showLikeCloudError();return;}
+ const ref=reelLikeRef(id).child(reelUid);
+ try{const snap=await ref.once('value');if(snap.exists())await ref.remove();else await ref.set(true);}
+ catch(e){console.error('تعذر حفظ الإعجاب في Firebase',e);showLikeCloudError();}
+}
+function refreshReel(id){updateReelLikeUI(id);}
+async function makeBrandedReelFile(r){
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw new Error('هذا المتصفح لا يدعم تجهيز الفيديو بعلامة مائية.');
+ const video=document.createElement('video');video.crossOrigin='anonymous';video.playsInline=true;video.preload='auto';video.muted=false;video.src=videoDeliveryUrl(r.url);
+ await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error('تعذر فتح الفيديو أو أن الاستضافة لا تسمح بمعالجته.'));});
+ const width=720,height=1280,canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');
+ const stream=canvas.captureStream(30);try{const sourceStream=video.captureStream?video.captureStream():video.mozCaptureStream?.();sourceStream?.getAudioTracks().forEach(t=>stream.addTrack(t));}catch(e){}
+ const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!mime)throw new Error('صيغة تسجيل الفيديو غير مدعومة على هذا الجهاز.');
+ const recorder=new MediaRecorder(stream,{mimeType:mime}),chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+ const logo=new Image();logo.src='logo-mark.png';try{await logo.decode();}catch(e){}
+ let raf=0;const draw=()=>{ctx.fillStyle='#000';ctx.fillRect(0,0,width,height);const vw=video.videoWidth||width,vh=video.videoHeight||height,scale=Math.min(width/vw,height/vh),dw=vw*scale,dh=vh*scale;ctx.drawImage(video,(width-dw)/2,(height-dh)/2,dw,dh);
+ const x=width-24,y=28;ctx.save();ctx.globalAlpha=.88;ctx.fillStyle='rgba(0,0,0,.48)';ctx.beginPath();ctx.roundRect(x-330,y,330,82,16);ctx.fill();if(logo.complete&&logo.naturalWidth){ctx.drawImage(logo,x-76,y+10,60,60);}ctx.fillStyle='#fff';ctx.textAlign='right';ctx.font='bold 27px Arial';ctx.fillText('تطبيق أبو سلطان',x-90,y+37);ctx.font='18px Arial';ctx.fillText('بيع وشراء الأغنام',x-90,y+65);ctx.restore();
+ if(!video.paused&&!video.ended)raf=requestAnimationFrame(draw);};
+ const stopped=new Promise(resolve=>recorder.onstop=()=>resolve());
+ recorder.start(250);await video.play();draw();
+ await new Promise((resolve,reject)=>{video.onended=resolve;video.onerror=()=>reject(new Error('حدث خطأ أثناء تجهيز الفيديو.'));});
+ cancelAnimationFrame(raf);recorder.stop();await stopped;stream.getTracks().forEach(t=>t.stop());video.pause();
+ return new File([new Blob(chunks,{type:mime})],`abu-sultan-${r.productId}.webm`,{type:mime});
+}
+async function shareReel(id){const r=getReels().find(x=>x.id===id);if(!r)return;try{const file=await makeBrandedReelFile(r);if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'تطبيق أبو سلطان',text:'شاهد الفيديو من تطبيق أبو سلطان'});}else{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);alert('تم تجهيز الفيديو بشعار التطبيق وتنزيله. يمكنك إرفاقه في واتساب.');}}catch(e){alert('لم نتمكن من تجهيز ومشاركة الفيديو بعلامة التطبيق: '+e.message+' تأكد من اتصال الفيديو بالإنترنت ثم جرّب مرة أخرى.');}}
+async function downloadReel(id){const r=getReels().find(x=>x.id===id);if(!r)return;try{const file=await makeBrandedReelFile(r),u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}catch(e){alert('تعذر تجهيز نسخة الفيديو التي تحمل شعار التطبيق: '+e.message);}}
+</script>
+<script>
+(function(){
+ startCloudReelLikes();
+ const map={as_products_v2:'products',as_categories_v2:'categories',as_banks_v2:'banks',as_delivery_v1:'delivery',as_ads_v1:'ads',as_messages_v2:'messages',as_whatsapp_v1:'settings/whatsapp'};
+ if(typeof abuSultanDb!=='undefined'&&abuSultanDb){Object.entries(map).forEach(([key,path])=>{abuSultanDb.ref('store/'+path).on('value',snap=>{if(snap.exists()){const next=JSON.stringify(snap.val());if(localStorage.getItem(key)!==next){localStorage.setItem(key,next);if(key==='as_products_v2')openReels();}}});});}
+ openReels();
+})();
+</script>
+</body></html>
