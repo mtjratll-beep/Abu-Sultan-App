@@ -698,3 +698,54 @@ async function downloadReel(id){
 })();
 </script>
 </body></html>
+<style id="reels-responsive-white-safe-layout">
+/* White canvas around the reel; keep every control clear of the fixed navigation. */
+html,body.reels-open{background:#fff!important;color:#193a40!important;}
+body.reels-open #reelsViewer{background:#fff!important;color:#193a40!important;}
+#reelsViewer .reels-feed{background:#fff!important;}
+#reelsViewer .reel{background:#fff!important;color:#193a40!important;}
+#reelsViewer .reel:after{display:none!important;}
+#reelsViewer .reel video{
+  inset:calc(env(safe-area-inset-top) + 66px) 0 calc(190px + env(safe-area-inset-bottom))!important;
+  width:100%!important;height:calc(100% - 256px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - 256px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  object-fit:contain!important;background:#fff!important;border-radius:12px!important;
+}
+#reelsViewer .reel-brand{top:calc(env(safe-area-inset-top) + 10px)!important;color:#193a40!important;text-shadow:none!important;}
+#reelsViewer .reel-brand strong{color:#07566a!important;}
+#reelsViewer .reel-title{
+  right:14px!important;left:82px!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;
+  max-height:190px!important;overflow:auto!important;text-align:right!important;
+  color:#193a40!important;text-shadow:none!important;padding:5px 0!important;
+}
+#reelsViewer .reel-title b{color:#07566a!important;font-size:16px!important;}
+#reelsViewer .reel-title small{color:#52666a!important;text-shadow:none!important;}
+#reelsViewer .reel-title .reel-description{color:#344f54!important;text-shadow:none!important;}
+#reelsViewer .reel-title .reel-product-actions{margin-top:7px!important;}
+#reelsViewer .reel-title .reel-product-actions button{box-shadow:0 2px 7px #183b3d18!important;}
+#reelsViewer .reel-actions{bottom:calc(132px + env(safe-area-inset-bottom))!important;gap:7px!important;}
+#reelsViewer .reel-actions button{background:#07566a!important;border:1px solid #07566a!important;box-shadow:0 3px 9px #07566a22!important;}
+#reelsViewer .reel-actions small{color:#344f54!important;text-shadow:none!important;}
+#reelsViewer .reel-close,#reelsViewer .reel-sound{background:#07566a!important;color:#fff!important;border-color:#07566a!important;}
+body.reels-open .nav,body.reels-open .nav.page-nav{
+  background:#fff!important;box-shadow:0 -5px 24px #183b3d12!important;
+  padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;
+}
+body.reels-open .nav:before,body.reels-open .nav.page-nav:before{background:#f6f9f8!important;}
+@media(max-height:720px){
+ #reelsViewer .reel video{inset:calc(env(safe-area-inset-top) + 58px) 0 calc(172px + env(safe-area-inset-bottom))!important;height:calc(100% - 230px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 230px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;}
+ #reelsViewer .reel-title{bottom:calc(104px + env(safe-area-inset-bottom))!important;max-height:150px!important;}
+ #reelsViewer .reel-actions{bottom:calc(122px + env(safe-area-inset-bottom))!important;}
+ #reelsViewer .reel-title .reel-description{-webkit-line-clamp:1!important;}
+}
+@media(min-width:700px){
+ #reelsViewer .reel{max-width:760px!important;margin:0 auto!important;}
+ #reelsViewer .reel video{inset:calc(env(safe-area-inset-top) + 68px) 0 calc(198px + env(safe-area-inset-bottom))!important;width:100%!important;height:calc(100% - 266px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 266px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;}
+ #reelsViewer .reel-title{bottom:calc(118px + env(safe-area-inset-bottom))!important;}
+ #reelsViewer .reel-actions{bottom:calc(138px + env(safe-area-inset-bottom))!important;}
+}
+@supports(padding:max(0px)){
+ #reelsViewer .reel-title{bottom:max(112px,calc(112px + env(safe-area-inset-bottom)))!important;}
+ #reelsViewer .reel-actions{bottom:max(132px,calc(132px + env(safe-area-inset-bottom)))!important;}
+}
+</style>
