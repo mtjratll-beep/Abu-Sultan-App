@@ -425,6 +425,7 @@ function detail(id){let p=R(K.p,[]).find(x=>x.id===id);if(!p)return;show(`<div c
 function status(id,s){W(K.p,R(K.p,[]).map(p=>p.id===id?{...p,status:s}:p));detail(id);render()}
 function add(id){W(K.cart,[...R(K.cart,[]),id]);render();showAddToast() }
 function showAddToast(){const t=document.getElementById('addToast');if(!t)return;t.classList.add('show');clearTimeout(window.__addToastTimer);window.__addToastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function showAccountToast(message){const toast=document.getElementById('addToast');const label=document.getElementById('addToastText');if(!toast)return;if(label)label.textContent=message;toast.classList.add('show');clearTimeout(window.__addToastTimer);window.__addToastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
 function fav(id){let a=R(K.fav,[]);W(K.fav,a.includes(id)?a.filter(x=>x!==id):[...a,id]);render()}
 
 const REEL_LIKES='as_reel_likes_v1',REEL_COMMENTS='as_reel_comments_v1';
@@ -565,17 +566,8 @@ async function finishGoogleLogin(g){
   abuGoogleFinishedUid=g.uid;
   if(typeof close==='function')close();
   if(typeof render==='function' && $('search'))render();
-  // Reuse the app's existing green/check toast for instant confirmation.
-  try{
-    const toast=document.getElementById('addToast');
-    const label=document.getElementById('addToastText');
-    if(toast){
-      if(label)label.textContent='تم تسجيل الدخول بنجاح ✓';
-      toast.classList.add('show');
-      clearTimeout(window.__addToastTimer);
-      window.__addToastTimer=setTimeout(()=>toast.classList.remove('show'),3200);
-    }
-  }catch(_){}
+  // Show a compact confirmation toast without interrupting the customer.
+  try{showAccountToast('تم تسجيل الدخول بنجاح ✓');}catch(_){}
   // Sync the customer profile in the background. A slow/denied database
   // request must not delay the success message or hide the signed-in account.
   (async()=>{
@@ -611,6 +603,13 @@ async function restoreGoogleUser(user){
   return abuGoogleFinishPromise;
 }
 let abuGoogleSignInBusy=false;
+function waitForAbuAuthState(authRef){
+ return new Promise(resolve=>{
+  let unsubscribe=null, settled=false;
+  const done=user=>{if(settled)return;settled=true;if(unsubscribe)unsubscribe();resolve(user||null);};
+  unsubscribe=authRef.onAuthStateChanged(user=>done(user),()=>done(null));
+ });
+}
 function getAbuSultanAuth(){
   if(!window.firebase) throw new Error('تعذر تحميل مكتبة Firebase. افتح التطبيق من رابط HTTPS في المتصفح.');
   const cfg=window.abuSultanFirebaseConfig;
@@ -673,9 +672,9 @@ async function account(){
  let u=R(K.me,null);
  try{
   const authRef=getAbuSultanAuth();
-  if(typeof authRef.authStateReady==='function')await authRef.authStateReady();
-  const liveUser=authRef.currentUser;
+  const liveUser=await waitForAbuAuthState(authRef);
   if(liveUser){await finishGoogleLogin(liveUser);u=R(K.me,null);}
+  else { W(K.me,null); u=null; }
  }catch(e){console.warn('تعذر التحقق من جلسة الحساب الحالية:',e.code||e.message);}
  if(u?.uid&&(u?.email||u?.name)){
   const avatar=u.photoURL?`<img src="${esc(u.photoURL)}" alt="صورة الحساب" referrerpolicy="no-referrer" style="width:76px;height:76px;border-radius:50%;object-fit:cover;margin:8px auto;display:block">`:'<div style="width:76px;height:76px;border-radius:50%;background:#e5efec;color:#07566a;display:grid;place-items:center;font-size:34px;margin:8px auto">♙</div>';
@@ -684,7 +683,7 @@ async function account(){
  return show(`<h2>تسجيل الدخول</h2><label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني"></label><label class="field">كلمة المرور<input id="pass" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></label><div class="actions"><button onclick="auth()">تسجيل الدخول</button><button class="gold" onclick="registerForm()">إنشاء حساب جديد</button></div><button type="button" class="google-auth-btn" onclick="googleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.94c4.48-4.14 7.15-10.24 7.15-17.59z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.66-5.94c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>المتابعة باستخدام Google</span></button>`);
 }
 async function signOutAccount(){
- try{const authRef=getAbuSultanAuth();await authRef.signOut();W(K.me,null);abuGoogleFinishedUid='';abuGoogleFinishPromise=null;close();render();alert('تم تسجيل الخروج بنجاح');}
+ try{const authRef=getAbuSultanAuth();await authRef.signOut();W(K.me,null);abuGoogleFinishedUid='';abuGoogleFinishPromise=null;close();render();showAccountToast('تم تسجيل الخروج بنجاح ✓');}
  catch(e){alert('تعذر تسجيل الخروج: '+(e.message||e));}
 }
 function registerForm(){show(`<h2>إنشاء حساب جديد</h2><label class="field">الاسم الكامل<input id="regName" type="text" autocomplete="name" placeholder="اكتب اسمك الكامل" required></label><label class="field">رقم الجوال اليمني
@@ -696,11 +695,13 @@ async function auth(){
  const email=$('email').value.trim().toLowerCase(),pass=$('pass').value;
  if(!email||pass.length<6)return alert('أدخل البريد الإلكتروني وكلمة المرور');
  try{
-  const cred=await firebase.auth().signInWithEmailAndPassword(email,pass);
+  const authRef=getAbuSultanAuth();
+  await authRef.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+  const cred=await authRef.signInWithEmailAndPassword(email,pass);
   const snap=await window.abuSultanDb.ref('store/users/'+cred.user.uid).once('value');
   const saved=snap.val()||{};
   const u=await saveCustomerProfile(cred.user,{...saved,email,createdAt:saved.createdAt||cred.user.metadata.creationTime||new Date().toISOString()});
-  close();render();
+  close();render();showAccountToast('تم تسجيل الدخول بنجاح ✓');
  }catch(e){
   // Migrate accounts created by the older local-only login flow into Firebase Authentication.
   const legacy=R(K.u,[]).find(x=>String(x.email||'').toLowerCase()===email&&x.pass===pass);
@@ -710,7 +711,7 @@ async function auth(){
     await migrated.user.updateProfile({displayName:legacy.name||''});
     const profile=await saveCustomerProfile(migrated.user,{name:legacy.name||email,phone:legacy.phone||'',email,createdAt:legacy.createdAt||migrated.user.metadata.creationTime||new Date().toISOString()});
     W(K.u,R(K.u,[]).map(x=>x.email===email?{uid:profile.uid,name:profile.name,phone:profile.phone,email:profile.email,provider:'password'}:x));
-    close();render();alert('تم نقل حسابك القديم وحفظه بنجاح.');return;
+    close();render();showAccountToast('تم تسجيل الدخول بنجاح ✓');return;
    }catch(migrationError){console.error('Legacy account migration failed',migrationError);}
   }
   const msgs={'auth/user-not-found':'لا يوجد حساب بهذا البريد. أنشئ حساباً جديداً.','auth/wrong-password':'كلمة المرور غير صحيحة.','auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/too-many-requests':'محاولات كثيرة. حاول لاحقاً.','auth/network-request-failed':'تحقق من اتصال الإنترنت.'};
@@ -724,10 +725,12 @@ async function registerAccount(){
  if(!/^\S+@\S+\.\S+$/.test(email))return alert('أدخل بريداً إلكترونياً صحيحاً');
  if(pass.length<6)return alert('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
  try{
-  const cred=await firebase.auth().createUserWithEmailAndPassword(email,pass);
+  const authRef=getAbuSultanAuth();
+  await authRef.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+  const cred=await authRef.createUserWithEmailAndPassword(email,pass);
   await cred.user.updateProfile({displayName:name});
   const u=await saveCustomerProfile(cred.user,{name,phone,email,createdAt:cred.user.metadata.creationTime||new Date().toISOString()});
-  close();render();alert('تم إنشاء الحساب وحفظ بيانات العميل بنجاح');
+  close();render();showAccountToast('تم إنشاء الحساب بنجاح ✓');
  }catch(e){
   const msgs={'auth/email-already-in-use':'هذا البريد مسجل مسبقاً، سجل الدخول بدلاً من ذلك.','auth/weak-password':'كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.','auth/invalid-email':'البريد الإلكتروني غير صحيح.','auth/network-request-failed':'تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.'};
   alert(msgs[e.code]||('تعذر إنشاء الحساب: '+(e.message||e)));
