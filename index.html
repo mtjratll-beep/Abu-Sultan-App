@@ -622,25 +622,34 @@ function getAbuSultanAuth(){
   if(!window.abuSultanDb) throw new Error('قاعدة بيانات Firebase غير جاهزة.');
   return firebase.auth();
 }
+function isAbuIOS(){
+  const ua=navigator.userAgent||'';
+  const classic=/iPhone|iPad|iPod/i.test(ua);
+  const ipadOS=navigator.platform==='MacIntel' && navigator.maxTouchPoints>1;
+  return classic||ipadOS;
+}
 async function googleSignIn(){
   if(abuGoogleSignInBusy)return;
   abuGoogleSignInBusy=true;
+  const btn=document.querySelector('.google-auth-btn');
+  if(btn){btn.disabled=true;btn.style.opacity='.65';btn.querySelector('span')?.replaceChildren(document.createTextNode('جارٍ فتح Google...'));}
   try{
     const auth=getAbuSultanAuth();
     const provider=new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({prompt:'select_account'});
-    // Keep the Firebase session across page reloads and OAuth redirects.
+    // Safari/iOS is more reliable with a full-page OAuth redirect than a popup.
     await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-    // Try the popup flow first on phones and desktops. It returns the
-    // authenticated user in the same page, so the account panel can update
-    // immediately instead of depending on a redirect callback in mobile browsers.
+    if(isAbuIOS()){
+      sessionStorage.setItem('abu_google_redirect_pending','1');
+      await auth.signInWithRedirect(provider);
+      return;
+    }
     try{
       const result=await auth.signInWithPopup(provider);
       await finishGoogleLogin(result.user);
     }catch(popupError){
-      // Some mobile browsers block OAuth popups. In that case use redirect;
-      // completeGoogleRedirect() below restores the Firebase user on return.
-      if(['auth/popup-blocked','auth/popup-closed-by-user','auth/operation-not-supported-in-this-environment'].includes(popupError.code)){
+      if(['auth/popup-blocked','auth/popup-closed-by-user','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(popupError.code)){
+        sessionStorage.setItem('abu_google_redirect_pending','1');
         await auth.signInWithRedirect(provider);
         return;
       }
@@ -648,15 +657,16 @@ async function googleSignIn(){
     }
   }catch(e){
     console.error('Google sign-in failed:',e);
-    let msg='تعذر تسجيل الدخول بواسطة Google. افتح التطبيق من رابطه الأصلي عبر HTTPS وتحقق من إعدادات Firebase.';
+    let msg='تعذر تسجيل الدخول بواسطة Google. افتح المتجر في Safari أو Chrome مباشرة وتحقق من اتصال الإنترنت.';
     if(e.code==='auth/unauthorized-domain')msg='نطاق التطبيق غير معتمد في Firebase Authentication. أضف mtjratll-beep.github.io إلى النطاقات المعتمدة.';
-    else if(e.code==='auth/popup-blocked'||e.code==='auth/cancelled-popup-request')msg='المتصفح منع نافذة Google. افتح التطبيق في Chrome أو Safari مباشرة ثم أعد المحاولة.';
+    else if(e.code==='auth/popup-blocked'||e.code==='auth/cancelled-popup-request')msg='المتصفح منع نافذة Google. أعد المحاولة من Safari أو Chrome مباشرة.';
     else if(e.code==='auth/operation-not-allowed')msg='تسجيل الدخول عبر Google غير مفعّل في Firebase Authentication.';
     else if(e.code==='auth/network-request-failed')msg='تعذر الاتصال بخدمة Google. تحقق من الإنترنت ثم أعد المحاولة.';
-    else if(String(e.code||'').includes('no-app'))msg='لم يتم تحميل تطبيق Firebase. أغلق التطبيق وافتح رابط HTTPS من جديد.';
+    else if(e.code==='auth/web-storage-unsupported')msg='المتصفح يمنع حفظ جلسة الدخول. افتح المتجر في Safari مباشرة واسمح بملفات تعريف الارتباط.';
     alert(msg+(e.code?'\n('+e.code+')':''));
   }finally{
     abuGoogleSignInBusy=false;
+    if(btn&&document.body.contains(btn)){btn.disabled=false;btn.style.opacity='';}
   }
 }
 async function completeGoogleRedirect(){
@@ -675,28 +685,38 @@ async function completeGoogleRedirect(){
   alert(msg+(e.code?'\n('+e.code+')':''));
  }
 }
-async function account(){
- let u=R(K.me,null);
- try{
-  const authRef=getAbuSultanAuth();
-  const liveUser=await waitForAbuAuthState(authRef);
-  if(liveUser){await finishGoogleLogin(liveUser);u=R(K.me,null);}
-  else {
-    // Do not erase a just-authenticated local profile because the browser
-    // briefly reports an empty auth state while Firebase restores persistence.
-    // Explicit sign-out clears this value in signOutAccount().
-    u=R(K.me,null);
-  }
- }catch(e){console.warn('تعذر التحقق من جلسة الحساب الحالية:',e.code||e.message);}
- if(u?.uid&&(u?.email||u?.name)){
-  // Use the store's ram logo as the account avatar for every sign-in method.
+function renderAbuAccountPanel(u){
+  if(!u||!(u.uid&&(u.email||u.name)))return false;
   const avatar='<div style="width:88px;height:88px;border-radius:50%;background:#e5efec;display:grid;place-items:center;margin:8px auto 18px;overflow:hidden;border:1px solid #dce8e5"><img src="logo-mark.png" alt="شعار تطبيق أبو سلطان" style="width:78px;height:78px;object-fit:contain"></div>';
-  // When the customer opens Account after returning from Google, confirm the
-  // restored session visibly and keep the account details on screen.
-  try{showAccountToast('تم تسجيل الدخول بنجاح ✓');}catch(_){}
-  return show(`<h2>حسابي</h2>${avatar}<div class="item"><b>الاسم</b><p>${esc(u.name||'مستخدم')}</p></div><div class="item"><b>البريد الإلكتروني</b><p dir="ltr" style="text-align:right">${esc(u.email||'')}</p></div>${u.phone?`<div class="item"><b>رقم الجوال</b><p dir="ltr">${esc(u.phone)}</p></div>`:''}<p class="muted" style="text-align:center">تم تسجيل الدخول بنجاح عبر ${esc(u.loginMethod||'حسابك')}</p><button style="width:100%;background:#a33;margin-top:12px" onclick="signOutAccount()">تسجيل الخروج</button>`);
- }
- return show(`<h2>تسجيل الدخول</h2><label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني"></label><label class="field">كلمة المرور<input id="pass" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></label><div class="actions"><button onclick="auth()">تسجيل الدخول</button><button class="gold" onclick="registerForm()">إنشاء حساب جديد</button></div><button type="button" class="google-auth-btn" onclick="googleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.94c4.48-4.14 7.15-10.24 7.15-17.59z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.66-5.94c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>المتابعة باستخدام Google</span></button>`);
+  show(`<h2>حسابي</h2>${avatar}<div class="item"><b>الاسم</b><p>${esc(u.name||'مستخدم')}</p></div><div class="item"><b>البريد الإلكتروني</b><p dir="ltr" style="text-align:right">${esc(u.email||'')}</p></div>${u.phone?`<div class="item"><b>رقم الجوال</b><p dir="ltr">${esc(u.phone)}</p></div>`:''}<p class="muted" style="text-align:center">تم تسجيل الدخول بنجاح عبر ${esc(u.loginMethod||'حسابك')}</p><button style="width:100%;background:#a33;margin-top:12px" onclick="signOutAccount()">تسجيل الخروج</button>`);
+  return true;
+}
+function account(){
+  // Open immediately from the cached profile; never wait for Firebase network/auth startup.
+  let u=R(K.me,null);
+  try{
+    const authRef=getAbuSultanAuth();
+    const live=authRef.currentUser;
+    if(live){
+      const quick={uid:live.uid,name:live.displayName||live.email||u?.name||'مستخدم',email:live.email||u?.email||'',photoURL:live.photoURL||'',phone:u?.phone||'',provider:'google',loginMethod:'Google'};
+      W(K.me,{...(u||{}),...quick});u=R(K.me,null);
+    }
+    if(u?.uid&&(u?.email||u?.name))renderAbuAccountPanel(u);
+    else show(`<h2>تسجيل الدخول</h2><label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني"></label><label class="field">كلمة المرور<input id="pass" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></label><div class="actions"><button onclick="auth()">تسجيل الدخول</button><button class="gold" onclick="registerForm()">إنشاء حساب جديد</button></div><button type="button" class="google-auth-btn" onclick="googleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.94c4.48-4.14 7.15-10.24 7.15-17.59z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.66-5.94c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>المتابعة باستخدام Google</span></button>`);
+    // Refresh the auth state after the panel has opened. A slow callback cannot delay the tap.
+    authRef.onAuthStateChanged(async user=>{
+      if(!user)return;
+      try{
+        await restoreGoogleUser(user);
+        const latest=R(K.me,null);
+        if(latest?.uid===user.uid && $('modal')?.classList.contains('open'))renderAbuAccountPanel(latest);
+      }catch(err){console.warn('تعذر تحديث بيانات الحساب:',err);}
+    });
+  }catch(e){
+    console.warn('تعذر التحقق من جلسة الحساب:',e.code||e.message);
+    if(u?.uid&&(u?.email||u?.name))renderAbuAccountPanel(u);
+    else show(`<h2>تسجيل الدخول</h2><label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="أدخل بريدك الإلكتروني"></label><label class="field">كلمة المرور<input id="pass" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></label><div class="actions"><button onclick="auth()">تسجيل الدخول</button><button class="gold" onclick="registerForm()">إنشاء حساب جديد</button></div><button type="button" class="google-auth-btn" onclick="googleSignIn()"><span>المتابعة باستخدام Google</span></button>`);
+  }
 }
 async function signOutAccount(){
  try{const authRef=getAbuSultanAuth();await authRef.signOut();W(K.me,null);abuGoogleFinishedUid='';abuGoogleFinishPromise=null;close();render();showAccountToast('تم تسجيل الخروج بنجاح ✓');}

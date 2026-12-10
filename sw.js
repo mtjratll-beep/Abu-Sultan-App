@@ -1,4 +1,4 @@
-const CACHE='abu-sultan-shell-v15';
+const CACHE='abu-sultan-shell-v16';
 const CORE=['./','./index.html','./reels.html','./manifest.json','./logo-mark.png','./sell.html','./favicon.png','./favicon.ico','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
