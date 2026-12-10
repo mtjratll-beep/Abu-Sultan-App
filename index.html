@@ -548,25 +548,56 @@ let abuGoogleFinishedUid='';
 let abuGoogleFinishPromise=null;
 async function finishGoogleLogin(g){
   if(!g) throw new Error('لم يتم استلام بيانات حساب Google.');
-  // Restore the signed-in identity locally first. A database permission/network
-  // error must never make a successful Google authentication look like failure.
+  // First save the authenticated identity locally and return the customer to
+  // the shop immediately. Do not wait for Realtime Database network requests.
   const provider=(g.providerData||[]).some(p=>p.providerId==='google.com')?'google':'password';
-  const local={uid:g.uid,name:g.displayName||g.email||'مستخدم Google',phone:'',email:g.email||'',photoURL:g.photoURL||'',provider,loginMethod:provider==='google'?'Google':'البريد الإلكتروني وكلمة المرور',updatedAt:new Date().toISOString()};
+  const local={
+    uid:g.uid,
+    name:g.displayName||g.email||'مستخدم Google',
+    phone:'',
+    email:g.email||'',
+    photoURL:g.photoURL||'',
+    provider,
+    loginMethod:provider==='google'?'Google':'البريد الإلكتروني وكلمة المرور',
+    updatedAt:new Date().toISOString()
+  };
   W(K.me,local);
-  try{
-    if(window.abuSultanDb){
-      const snap=await window.abuSultanDb.ref('store/users/'+g.uid).once('value');
-      const saved=snap.val()||{};
-      const profile=await saveCustomerProfile(g,{...saved,name:g.displayName||saved.name||g.email,phone:saved.phone||'',createdAt:saved.createdAt||g.metadata?.creationTime||new Date().toISOString()});
-      W(K.me,profile);
-    }
-  }catch(dbError){
-    console.warn('تم تسجيل الدخول، لكن تعذر مزامنة ملف العميل في قاعدة البيانات:',dbError.code||dbError.message);
-  }
   abuGoogleFinishedUid=g.uid;
   if(typeof close==='function')close();
   if(typeof render==='function' && $('search'))render();
-  return R(K.me,local);
+  // Reuse the app's existing green/check toast for instant confirmation.
+  try{
+    const toast=document.getElementById('addToast');
+    const label=document.getElementById('addToastText');
+    if(toast){
+      if(label)label.textContent='تم تسجيل الدخول بنجاح ✓';
+      toast.classList.add('show');
+      clearTimeout(window.__addToastTimer);
+      window.__addToastTimer=setTimeout(()=>toast.classList.remove('show'),3200);
+    }
+  }catch(_){}
+  // Sync the customer profile in the background. A slow/denied database
+  // request must not delay the success message or hide the signed-in account.
+  (async()=>{
+    try{
+      if(window.abuSultanDb){
+        const snap=await window.abuSultanDb.ref('store/users/'+g.uid).once('value');
+        const saved=snap.val()||{};
+        const profile=await saveCustomerProfile(g,{
+          ...saved,
+          name:g.displayName||saved.name||g.email,
+          phone:saved.phone||'',
+          createdAt:saved.createdAt||g.metadata?.creationTime||new Date().toISOString()
+        });
+        // Only update the local profile if this user is still signed in.
+        const current=R(K.me,null);
+        if(current?.uid===g.uid)W(K.me,profile);
+      }
+    }catch(dbError){
+      console.warn('تم تسجيل الدخول، لكن تعذرت مزامنة ملف العميل في قاعدة البيانات:',dbError.code||dbError.message);
+    }
+  })();
+  return local;
 }
 async function restoreGoogleUser(user){
   if(!user)return;
