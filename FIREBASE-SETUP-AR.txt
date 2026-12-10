@@ -17,3 +17,9 @@
 12) من Firebase Console > Authentication > Sign-in method فعّل مزود Anonymous (مجهول) حتى يحصل كل زائر على UID مجهول ثابت على جهازه.
 13) افتح Firebase Console > Realtime Database > Rules، وانشر قواعد store/reelLikes الموجودة في الملف firebase-database-rules.json. القواعد تسمح بقراءة عدد الإعجابات للجميع، وتسمح لكل UID بإضافة أو إزالة إعجابه هو فقط.
 14) بعد نشر القواعد وتفعيل Anonymous Authentication، ارفع ملفات النسخة كلها. سيظهر عدد الإعجابات نفسه لكل الزوار ويتحدث مباشرة من السحابة. إذا لم يتم تفعيل Anonymous أو نشر القواعد فلن تعمل الإعجابات السحابية.
+
+
+15) تسجيل الدخول برقم الجوال: من Firebase Console > Authentication > Sign-in method فعّل Phone. ثم من Authentication > Settings > Authorized domains تأكد من وجود mtjratll-beep.github.io. أضف اليمن والسعودية إلى مناطق SMS المسموح بها إن كانت قيود SMS مفعّلة في المشروع.
+16) تسجيل الدخول عبر Google على iPhone يستخدم إعادة التوجيه بدلاً من النافذة المنبثقة. تأكد من تفعيل Google provider وإضافة mtjratll-beep.github.io إلى Authorized domains. لا تغيّر authDomain في firebase-cloud.js إلى نطاق GitHub Pages؛ اتركه نطاق Firebase الحالي.
+17) ملاحظة تشغيل مهمة: إرسال SMS يعتمد على تفعيل Phone في Firebase وإعدادات المشروع وحدود/فوترة رسائل SMS ونجاح اختبار reCAPTCHA. لا يمكن إرسال رمز فعلي قبل تفعيل ذلك في لوحة Firebase.
+18) تثبيت التطبيق على iPhone: افتح رابط الموقع في Safari (وليس متصفحاً داخلياً داخل تطبيق آخر)، اضغط زر المشاركة، ثم اختر Add to Home Screen / إضافة إلى الشاشة الرئيسية، وبعدها اضغط إضافة. لا توفر iOS نافذة تثبيت تلقائية مثل أندرويد؛ هذه هي طريقة التثبيت الرسمية لمواقع PWA.
