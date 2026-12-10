@@ -631,14 +631,21 @@ async function googleSignIn(){
     provider.setCustomParameters({prompt:'select_account'});
     // Keep the Firebase session across page reloads and OAuth redirects.
     await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-    const isMobile=/android|iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    // Redirect is more reliable than popups on mobile browsers and installed web apps.
-    if(isMobile){
-      await auth.signInWithRedirect(provider);
-      return;
+    // Try the popup flow first on phones and desktops. It returns the
+    // authenticated user in the same page, so the account panel can update
+    // immediately instead of depending on a redirect callback in mobile browsers.
+    try{
+      const result=await auth.signInWithPopup(provider);
+      await finishGoogleLogin(result.user);
+    }catch(popupError){
+      // Some mobile browsers block OAuth popups. In that case use redirect;
+      // completeGoogleRedirect() below restores the Firebase user on return.
+      if(['auth/popup-blocked','auth/popup-closed-by-user','auth/operation-not-supported-in-this-environment'].includes(popupError.code)){
+        await auth.signInWithRedirect(provider);
+        return;
+      }
+      throw popupError;
     }
-    const result=await auth.signInWithPopup(provider);
-    await finishGoogleLogin(result.user);
   }catch(e){
     console.error('Google sign-in failed:',e);
     let msg='تعذر تسجيل الدخول بواسطة Google. افتح التطبيق من رابطه الأصلي عبر HTTPS وتحقق من إعدادات Firebase.';
@@ -674,7 +681,12 @@ async function account(){
   const authRef=getAbuSultanAuth();
   const liveUser=await waitForAbuAuthState(authRef);
   if(liveUser){await finishGoogleLogin(liveUser);u=R(K.me,null);}
-  else { W(K.me,null); u=null; }
+  else {
+    // Do not erase a just-authenticated local profile because the browser
+    // briefly reports an empty auth state while Firebase restores persistence.
+    // Explicit sign-out clears this value in signOutAccount().
+    u=R(K.me,null);
+  }
  }catch(e){console.warn('تعذر التحقق من جلسة الحساب الحالية:',e.code||e.message);}
  if(u?.uid&&(u?.email||u?.name)){
   // Use the store's ram logo as the account avatar for every sign-in method.
